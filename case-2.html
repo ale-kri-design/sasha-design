@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Migraine tracking app - S_DESIGN</title>
+<title>Migraine tracking app — Sasha Krivorotko, Senior Product Designer</title>
+<meta name="description" content="Case study: a calm, research-driven migraine tracker with one-tap logging and doctor-ready reports.">
+<meta property="og:image" content="img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -566,25 +568,26 @@
     .principles-transition { min-height: 200px; }
   }
 </style>
+<link rel="stylesheet" href="case-extras.css">
 </head>
 <body>
 
 <!-- Mobile menu -->
 <div class="mobile-menu" id="mobileMenu">
   <button class="mobile-menu-close" onclick="closeMobileMenu()">&#x2715;</button>
-  <a href="index.html#home" onclick="closeMobileMenu()">HOME</a>
-  <a href="index.html#works" onclick="closeMobileMenu()">WORKS</a>
-  <a href="index.html#about-me" onclick="closeMobileMenu()">ABOUT ME</a>
-  <a href="index.html#contacts" onclick="closeMobileMenu()">CONTACTS</a>
+  <a href="index.html" onclick="closeMobileMenu()">Home</a>
+  <a href="index.html#work" onclick="closeMobileMenu()">Work</a>
+  <a href="index.html#about" onclick="closeMobileMenu()">About</a>
+  <a href="index.html#contact" onclick="closeMobileMenu()">Contact</a>
 </div>
 
 <nav>
-  <a href="index.html" class="logo">S_<span>DESIGN</span></a>
+  <a href="index.html" class="logo">Sasha Krivorotko</a>
   <ul class="nav-links">
-    <li><a href="index.html#home">HOME</a></li>
-    <li><a href="index.html#works">WORKS</a></li>
-    <li><a href="index.html#about-me">ABOUT ME</a></li>
-    <li><a href="index.html#contacts">CONTACTS</a></li>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#work">Work</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
   </ul>
   <div class="hamburger" onclick="openMobileMenu()"><span></span><span></span><span></span></div>
 </nav>
@@ -609,6 +612,16 @@
     </div>
   </div>
 </div>
+
+
+<!-- ── At a glance ── -->
+<div class="glance reveal"><div class="glance-in">
+  <div><h4>My role</h4><p>End-to-end product designer</p></div>
+  <div><h4>Timeline</h4><p>~5 weeks</p></div>
+  <div><h4>Platform</h4><p>Health · iOS</p></div>
+  <div><h4>Scope</h4><p>Research, interaction design, visual language, UI</p></div>
+  <div class="tldr"><div><h4>Problem</h4><p>People will log attacks, but <b>logging alone doesn’t help them understand their condition</b>, and most apps fail at the moment of an attack.</p></div><div><h4>Outcome</h4><p><b>One-tap logging</b> during an attack, pattern insights over time, a <b>doctor-ready report</b>, and a calm, low-contrast UI suitable for photosensitivity.</p></div></div>
+</div></div>
 
 <!-- My Role -->
 <div class="role-section reveal">
@@ -948,6 +961,15 @@
 </div>
 
 <!-- Back -->
+<!-- ── Next case ── -->
+<div class="next-case reveal">
+  <a href="florence-case-study.html">
+    <div class="txt"><span class="lbl">Next case study</span><div class="ttl">A Year of Florence: 13M tourists, 370K residents</div><span class="go">Read next →</span></div>
+    <img src="img/florence-800.webp" alt="">
+  </a>
+  <a class="all" href="index.html#work">← All work</a>
+</div>
+
 <div class="back-wrap reveal">
   <a href="#" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;" class="back-btn">
     Back to top
