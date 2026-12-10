@@ -1,14 +1,14 @@
 /* Shared additions for case study pages */
 .glance{margin:-80px 0 40px;padding:0 48px}
-.glance-in{background:#fff;border:1px solid rgba(17,17,17,.1);border-radius:20px;padding:32px 36px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.glance-in{background:#fff;border-radius:20px;padding:32px 36px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
 .glance h4{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#666;margin-bottom:8px}
 .glance p{font-size:15px;line-height:1.55;color:#111;margin:0}
-.glance .tldr{grid-column:1/-1;padding-top:24px;border-top:1px solid rgba(17,17,17,.1);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.glance .tldr{grid-column:1/-1;padding-top:8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
 .glance .tldr p{font-size:17px}
 .glance .tldr b{font-weight:600}
 
 .next-case{margin:40px 0 0;padding:0 48px 64px}
-.next-case a{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:center;text-decoration:none;color:#111;background:#fff;border:1px solid rgba(17,17,17,.1);border-radius:20px;overflow:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.next-case a{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:center;text-decoration:none;color:#111;background:#fff;border-radius:20px;overflow:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
 .next-case a:hover{transform:translateY(-4px);box-shadow:0 24px 60px -24px rgba(17,17,17,.25)}
 .next-case .txt{padding:36px 40px}
 .next-case .lbl{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#666}
