@@ -1,0 +1,19 @@
+# Portfolio rules
+
+## Typography: no hanging short words
+Never leave a single letter, a short word (1–3 characters, e.g. I, a, to, of, in, the, and) or a number at the end of a line. Applies to every page, every screen width, static and script-generated text.
+
+How it is enforced:
+- `no-orphans.js` is included on every page (`<script src="no-orphans.js" defer></script>` before `</head>`). It joins short words and numbers to the next word with a non-breaking space, including text inserted later by scripts.
+- Static HTML text also uses `&nbsp;` after short words.
+- CSS on every page: `h1,h2,h3,h4{text-wrap:balance}` and `p,li,figcaption,blockquote,dd{text-wrap:pretty}`.
+- Any new page must include both the script and the CSS rule.
+
+## Content
+- Do not name clients (NDA). No real estate domain on the site.
+- Positioning: Senior Product Designer, B2B and B2C products in fintech and healthcare.
+
+## Visual
+- Calm neutral palette, no orange. Glass surfaces, soft ambient light that follows the cursor.
+- No dividers, no meta labels or tags on cards, no section descriptions under headings.
+- Motion: subtle and elegant only.
