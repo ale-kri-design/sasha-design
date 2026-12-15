@@ -140,8 +140,18 @@
   .cap{border-radius:var(--radius);padding:26px 26px 28px}
   .cap h3{font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
   .cap p{font-size:15px;color:var(--ink);line-height:1.5}
-  .tools{margin-top:28px;font-size:15px;color:var(--muted)}
-  .tools b{color:var(--ink);font-weight:600;margin-right:6px}
+  .tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:32px}
+  .tools-label{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--muted);margin-right:8px}
+  .tool{display:inline-flex;align-items:center;gap:9px;padding:9px 16px 9px 10px;border-radius:999px;font-size:15px;font-weight:600;color:var(--ink);
+        background:rgba(255,255,255,.6);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.7),0 1px 2px rgba(20,30,60,.05),0 10px 24px -16px rgba(20,30,60,.25);
+        backdrop-filter:saturate(170%) blur(20px);-webkit-backdrop-filter:saturate(170%) blur(20px);
+        transition:transform .45s var(--ease),background-color .35s var(--ease),box-shadow .35s var(--ease)}
+  .tool:hover{transform:translateY(-3px);background:rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.85),0 1px 2px rgba(20,30,60,.05),0 16px 30px -16px rgba(20,30,60,.3)}
+  .tool .ico{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(180deg,#fff,#EEF0F5);box-shadow:inset 0 0 0 1px rgba(20,30,60,.06)}
+  .tool .ico img{width:18px;height:18px;object-fit:contain}
+  .tool .ico:empty{display:none}
+  .tool:has(.ico:empty){padding-left:16px}
+  .tool em{font-style:normal;font-weight:500;font-size:13px;color:var(--muted)}
 
   /* About */
   .about-head{font-size:clamp(36px,4.6vw,60px);line-height:1.05;letter-spacing:-.035em;font-weight:500;max-width:20ch;margin-bottom:clamp(36px,5vw,60px)}
@@ -332,7 +342,15 @@
         <div class="cap glass"><h3>Prototyping</h3><p>Clickable prototypes in&nbsp;Figma and&nbsp;in&nbsp;code, to&nbsp;test ideas early.</p></div>
         <div class="cap glass"><h3>Metrics</h3><p>Defining what success looks like and&nbsp;measuring impact after release.</p></div>
       </div>
-      <p class="tools reveal"><b>Tools</b>Figma (expert) · Framer · Adobe Suite · Claude · Cursor</p>
+      <div class="tools reveal">
+        <span class="tools-label">Daily tools</span>
+        <span class="tool"><span class="ico"><img src="img/tools/figma.svg" alt="" onerror="this.remove()"></span>Figma <em>expert</em></span>
+        <span class="tool"><span class="ico"><img src="img/tools/framer.svg" alt="" onerror="this.remove()"></span>Framer</span>
+        <span class="tool"><span class="ico"><img src="img/tools/adobe.svg" alt="" onerror="this.remove()"></span>Adobe Suite</span>
+        <span class="tool"><span class="ico"><img src="img/tools/claude.svg" alt="" onerror="this.remove()"></span>Claude</span>
+        <span class="tool"><span class="ico"><img src="img/tools/cursor.svg" alt="" onerror="this.remove()"></span>Cursor</span>
+        <span class="tool"><span class="ico"><img src="img/tools/code.svg" alt="" onerror="this.remove()"></span>HTML · CSS · JS</span>
+      </div>
     </div>
   </section>
 

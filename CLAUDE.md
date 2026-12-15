@@ -17,3 +17,6 @@ How it is enforced:
 - Calm neutral palette, no orange. Glass surfaces, soft ambient light that follows the cursor.
 - No dividers, no meta labels or tags on cards, no section descriptions under headings.
 - Motion: subtle and elegant only.
+
+## Tool icons
+"Daily tools" pills look for icons in `img/tools/` (figma.svg, framer.svg, adobe.svg, claude.svg, cursor.svg). Use only official icons from each company's brand/press kit, added by the owner. A missing file hides its icon slot automatically.
