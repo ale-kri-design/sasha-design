@@ -22,4 +22,4 @@ How it is enforced:
 "Daily tools" pills look for icons in `img/tools/` (figma.svg, framer.svg, adobe.svg, claude.svg, cursor.svg). Use only official icons from each company's brand/press kit, added by the owner. A missing file hides its icon slot automatically.
 
 ## Case study pages
-Redesigned case pages use the shared `case.css` and `case.js` (same tokens, glass, ambient light and nav as the homepage). case-1.html is the reference layout: hero with facts panel and cover, Problem/Outcome, My role, process, problem, research, insights, vision statement, principles, design system, product features, flow, impact, reflection, next case.
+Redesigned case pages use the shared `case.css` and `case.js` (same tokens, glass, ambient light and nav as the homepage). case-1.html is the reference layout: nav starts with a glass "← All work" button instead of the name; hero with facts panel and cover, Problem/Outcome, My role, process, problem, research, insights, vision statement, principles, design system, product features, flow, impact, reflection, next case.
