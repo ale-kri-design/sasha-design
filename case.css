@@ -133,10 +133,10 @@ header.nav.scrolled{background:rgba(245,245,247,.72);backdrop-filter:saturate(18
 .feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;padding-top:clamp(56px,7vw,96px)}
 .feature.flip .f-media{order:-1}
 .feature .f-num{font-family:var(--serif);font-style:italic;font-size:36px;line-height:1;color:var(--soft);display:block;margin-bottom:14px}
-.feature h3{font-size:clamp(26px,2.6vw,36px);letter-spacing:-.03em;font-weight:600;line-height:1.1}
+.feature h3{font-size:clamp(26px,2.6vw,36px);letter-spacing:-.03em;font-weight:600;line-height:1.1;margin-bottom:18px}
 .feature .f-sub{font-size:18px;color:var(--muted);margin:8px 0 22px}
 .feature .prose p{font-size:17px}
-.guided{font-size:15px;color:var(--muted);margin-top:22px}
+.guided{font-size:17px;color:var(--muted);margin-top:20px}
 .guided b{color:var(--ink);font-weight:600}
 .f-media{display:flex;justify-content:center;align-items:center}
 .f-media img{width:auto;max-width:min(100%,300px);max-height:600px;height:auto;border-radius:44px;box-shadow:0 40px 80px rgba(0,0,0,.18)}
