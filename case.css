@@ -136,8 +136,8 @@ header.nav.scrolled{background:rgba(245,245,247,.72);backdrop-filter:saturate(18
 .feature .prose p{font-size:17px}
 .guided{font-size:15px;color:var(--muted);margin-top:22px}
 .guided b{color:var(--ink);font-weight:600}
-.f-media{border-radius:32px;padding:clamp(28px,4vw,56px) 0;display:flex;justify-content:center}
-.f-media img{width:min(100%,290px);height:auto;border-radius:28px;box-shadow:0 30px 60px -30px rgba(20,30,60,.35)}
+.f-media{display:flex;justify-content:center;align-items:center}
+.f-media img{width:auto;max-width:min(100%,300px);max-height:600px;height:auto;border-radius:44px;box-shadow:0 40px 80px rgba(0,0,0,.18)}
 
 /* Flow */
 .flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:clamp(28px,3vw,40px)}
