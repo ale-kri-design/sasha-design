@@ -141,10 +141,10 @@ header.nav.scrolled{background:rgba(245,245,247,.72);backdrop-filter:saturate(18
 .f-media{display:flex;justify-content:center;align-items:center}
 .f-media img{width:auto;max-width:min(100%,300px);max-height:600px;height:auto;border-radius:44px;box-shadow:0 40px 80px rgba(0,0,0,.18)}
 
-/* Flow */
-.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:clamp(28px,3vw,40px)}
-.flow .node{padding:14px 18px;font-size:15px;font-weight:500;border-radius:16px;max-width:220px;line-height:1.35}
-.flow .arr{color:var(--soft);font-size:18px}
+/* Flow: one row of equal steps, like the original */
+.flow{display:flex;align-items:stretch;margin-top:clamp(28px,3vw,40px)}
+.flow .node{flex:1 1 0;min-width:0;min-height:88px;padding:14px 12px;border-radius:22px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;font-weight:600;line-height:1.35}
+.flow .arr{flex:0 0 28px;display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:16px}
 
 /* Stats */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(28px,3vw,40px)}
@@ -180,6 +180,9 @@ footer a:hover{color:var(--ink)}
 }
 
 @media (max-width:1024px){
+  .flow{flex-direction:column;align-items:center}
+  .flow .node{flex:none;width:100%;max-width:380px;min-height:0;padding:16px 22px;font-size:16px}
+  .flow .arr{flex:none;height:36px;transform:rotate(90deg)}
   .g4,.g5,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ds{grid-template-columns:1fr}
@@ -190,9 +193,6 @@ footer a:hover{color:var(--ink)}
   .g2,.g3,.g4,.g5,.points{grid-template-columns:1fr}
   .feature{grid-template-columns:1fr}
   .feature.flip .f-media{order:0}
-  .flow .arr{transform:rotate(90deg)}
-  .flow{flex-direction:column;align-items:stretch}
-  .flow .node{max-width:none}
   .next{grid-template-columns:1fr}
   .next .img{order:-1;min-height:0;aspect-ratio:16/10}
   .ambient .l1{width:380px;height:380px;margin:-190px 0 0 -190px}.ambient .l2{width:300px;height:300px;margin:-150px 0 0 -150px}
