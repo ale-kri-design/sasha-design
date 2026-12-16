@@ -213,3 +213,35 @@ footer a:hover{color:var(--ink)}
 .to-top i{display:inline-flex;color:var(--ink);font-style:normal;transition:transform .35s var(--ease)}
 .to-top i svg{width:15px;height:15px}
 .to-top:hover i{transform:translateY(-2px)}
+
+/* Dark design-system panel (for products with a dark UI) */
+.ds-dark{background:#0A0C19;color:#fff;border-radius:32px;padding:clamp(28px,4vw,52px);margin-top:clamp(28px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,4vw,56px)}
+.ds-dark h3{color:#fff;margin-bottom:18px}
+.ds-dark .sw b{color:#fff}
+.ds-dark .sw span{color:rgba(255,255,255,.55)}
+.ds-dark .sw i{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.ds-dark .type-row .lbl,.ds-dark .type-row .spec{color:rgba(255,255,255,.5)}
+.ds-dark .smp{color:#fff}
+.ds-ui{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ds-ui .pill{font-size:14px;color:rgba(255,255,255,.9);background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);border-radius:99px;padding:9px 18px}
+.ds-ui .pill.on{background:#DFDBFF;color:#0A0C19;font-weight:500;box-shadow:none}
+.ds-ui .cta{font-size:15px;font-weight:500;color:#0A0C19;background:#DFDBFF;border-radius:99px;padding:13px 30px}
+.ds-ui .cta.ghost{background:rgba(255,255,255,.07);color:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.ds-ui .gap{flex-basis:100%;height:4px}
+@media (max-width:1024px){.ds-dark{grid-template-columns:1fr}}
+
+/* Stat description under the label */
+.stat p{font-size:15px;line-height:1.5;color:var(--ink);margin-top:6px;max-width:42ch}
+
+/* Embedded live interactive */
+.embed-wrap{margin-top:clamp(28px,3vw,40px);border-radius:32px;overflow:hidden}
+.embed-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 22px}
+.embed-bar span{font-size:15px;font-weight:600}
+.embed-bar a{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;text-decoration:none;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 1px 2px rgba(20,30,60,.06);transition:background-color .35s var(--ease)}
+.embed-bar a:hover{background:#fff}
+.embed-bar a svg{width:15px;height:15px;transition:transform .35s var(--ease)}
+.embed-bar a:hover svg{transform:translate(2px,-2px)}
+iframe.embed{display:block;width:100%;height:82svh;border:0;background:#F5F5F5}
+
+/* Inline data-legend dot */
+.dot{display:inline-block;width:.6em;height:.6em;border-radius:50%;vertical-align:.05em;margin:0 .15em}

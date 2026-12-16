@@ -4,1003 +4,242 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Migraine tracking app — Aleksandra Krivorotko, Senior Product Designer</title>
-<meta name="description" content="Case study: a calm, research-driven migraine tracker with one-tap logging and doctor-ready reports.">
+<meta name="description" content="Case study: a calm, research-driven migraine tracker with one-tap logging, pattern insights and doctor-ready reports.">
+<meta property="og:title" content="A migraine tracker designed for the moment you're in pain">
 <meta property="og:image" content="img/og.jpg">
+<meta name="theme-color" content="#F5F5F7">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231D1D1F'/><text x='50%' y='54%' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='40' fill='%23F5F5F7'>A</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #F5F5F5;
-    --text: #111111;
-    --text-muted: #666666;
-    --text-secondary: #333333;
-    --card-bg: #EDEDED;
-    --white: #FFFFFF;
-    --font: 'Manrope', sans-serif;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font);
-    font-size: 16px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* -- Nav -- */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 24px 48px;
-    background: rgba(245,245,245,0.9);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-  }
-  .logo { font-size: 15px; font-weight: 700; letter-spacing: 0.02em; text-decoration: none; color: var(--text); }
-  .logo span { font-weight: 300; }
-  .nav-links { display: flex; gap: 40px; list-style: none; }
-  .nav-links a { font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-decoration: none; color: var(--text); transition: opacity 0.2s; }
-  .nav-links a:hover { opacity: 0.5; }
-
-  /* -- Hamburger -- */
-  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
-  .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--text); }
-  .mobile-menu {
-    display: none;
-    position: fixed; inset: 0;
-    background: var(--bg);
-    z-index: 200;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 40px;
-  }
-  .mobile-menu.open { display: flex; }
-  .mobile-menu a { font-size: 32px; font-weight: 500; text-decoration: none; color: var(--text); letter-spacing: -0.01em; }
-  .mobile-menu-close { position: absolute; top: 24px; right: 24px; font-size: 28px; cursor: pointer; background: none; border: none; color: var(--text); font-family: var(--font); }
-  @media (max-width: 768px) {
-    .hamburger { display: flex; }
-    .nav-links { display: none; }
-  }
-
-  /* -- Scroll reveal -- */
-  .reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-
-  /* -- Section pill -- */
-  .section-pill {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #4B3FA0;
-    background: rgba(223,219,255,0.45);
-    border: 1px solid rgba(176,163,255,0.5);
-    border-radius: 99px;
-    padding: 5px 14px;
-    margin-bottom: 20px;
-    align-self: flex-start;
-  }
-
-  /* -- Hero -- */
-  .case-hero {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 90px;
-    align-items: flex-start;
-    padding: 140px 48px 120px;
-  }
-  .case-hero-left { display: flex; flex-direction: column; gap: 12px; }
-  .case-hero-title {
-    font-size: 64px;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.05;
-  }
-  .case-hero-right {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    gap: 20px;
-    padding-top: 40px;
-  }
-  .case-hero-body {
-    font-size: 24px;
-    font-weight: 300;
-    line-height: 1.6;
-    color: var(--text);
-  }
-  .hero-read-time {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 14px;
-    color: var(--text-muted);
-  }
-  .hero-tags {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .hero-tag {
-    font-size: 12px;
-    font-weight: 500;
-    color: #4B3FA0;
-    background: rgba(223,219,255,0.45);
-    border: 1px solid rgba(176,163,255,0.5);
-    border-radius: 99px;
-    padding: 4px 12px;
-  }
-
-  /* -- My Role section -- */
-  .role-section {
-    padding: 120px 48px;
-  }
-  .role-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-top: 40px;
-  }
-  .role-card {
-    background: var(--white);
-    border: 1px solid rgba(17,17,17,0.07);
-    border-radius: 16px;
-    padding: 28px 28px 32px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .role-icon {
-    width: 40px;
-    height: 40px;
-    background: rgba(223,219,255,0.55);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  .role-icon svg {
-    width: 20px;
-    height: 20px;
-    stroke: #4B3FA0;
-    transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1);
-  }
-  .role-card:hover .role-icon svg {
-    transform: scale(1.2) rotate(10deg);
-  }
-  .role-card-title {
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--text);
-  }
-  .role-card-body {
-    font-size: 14px;
-    color: var(--text-muted);
-    line-height: 1.6;
-  }
-
-  /* -- Journey timeline -- */
-  .journey-section {
-    padding: 120px 48px;
-  }
-  .journey-meta {
-    font-size: 14px;
-    color: var(--text-muted);
-    margin-bottom: 48px;
-  }
-  .journey-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    position: relative;
-    padding-left: 32px;
-  }
-  .journey-list::before {
-    content: '';
-    position: absolute;
-    left: 8px;
-    top: 8px;
-    bottom: 8px;
-    width: 1.5px;
-    background: var(--card-bg);
-  }
-  .journey-item {
-    position: relative;
-    padding: 0 0 48px 32px;
-  }
-  .journey-item:last-child { padding-bottom: 0; }
-  .journey-dot {
-    position: absolute;
-    left: -32px;
-    top: 4px;
-    width: 16px;
-    height: 16px;
-    border: 1.5px solid var(--text);
-    border-radius: 50%;
-    background: var(--bg);
-  }
-  .journey-phase {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-bottom: 6px;
-  }
-  .journey-title {
-    font-size: 20px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    margin-bottom: 6px;
-    color: var(--text);
-  }
-  .journey-desc {
-    font-size: 16px;
-    color: var(--text-secondary);
-    line-height: 1.6;
-    max-width: 640px;
-  }
-
-  /* -- Design System section -- */
-  .ds-section {
-    padding: 120px 48px;
-  }
-  .ds-colors-label {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 16px;
-    letter-spacing: 0.02em;
-  }
-  .ds-swatches {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 48px;
-  }
-  .ds-swatch {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    min-width: 80px;
-  }
-  .ds-swatch-block {
-    width: 80px;
-    height: 80px;
-    border-radius: 12px;
-    border: 1px solid rgba(0,0,0,0.06);
-  }
-  .ds-swatch-name {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--text);
-  }
-  .ds-swatch-hex {
-    font-size: 11px;
-    color: var(--text-muted);
-  }
-
-  /* Dark typography preview */
-  .ds-dark-panel {
-    background: #0A0C19;
-    border-radius: 24px;
-    padding: 56px 56px 48px;
-    margin-bottom: 0;
-  }
-  .ds-font-label {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.35);
-    margin-bottom: 40px;
-  }
-  .ds-type-table {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    border-top: 1px solid rgba(255,255,255,0.08);
-  }
-  .ds-type-row {
-    display: flex;
-    align-items: baseline;
-    gap: 32px;
-    padding: 18px 0;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-  }
-  .ds-type-label {
-    font-size: 12px;
-    color: rgba(255,255,255,0.35);
-    font-weight: 500;
-    min-width: 80px;
-    flex-shrink: 0;
-  }
-  .ds-type-sample {
-    color: #FFFFFF;
-    font-family: 'Aeonik PRO', 'Manrope', sans-serif;
-    line-height: 1.1;
-  }
-  .ds-type-spec {
-    font-size: 12px;
-    color: rgba(255,255,255,0.3);
-    margin-left: auto;
-    flex-shrink: 0;
-    white-space: nowrap;
-  }
-
-  /* App UI components preview */
-  .ds-components-row {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-top: 40px;
-    align-items: center;
-  }
-  .ds-pill-preview {
-    font-size: 14px;
-    font-weight: 400;
-    color: rgba(255,255,255,0.9);
-    background: rgba(255,255,255,0.07);
-    border: 1px solid rgba(255,255,255,0.14);
-    border-radius: 99px;
-    padding: 10px 20px;
-  }
-  .ds-pill-preview.selected {
-    background: #DFDBFF;
-    border-color: #DFDBFF;
-    color: #0A0C19;
-    font-weight: 500;
-  }
-  .ds-btn-preview {
-    font-size: 15px;
-    font-weight: 500;
-    color: #0A0C19;
-    background: #DFDBFF;
-    border: none;
-    border-radius: 99px;
-    padding: 14px 32px;
-    cursor: default;
-  }
-  .ds-btn-preview.secondary {
-    background: rgba(255,255,255,0.07);
-    border: 1px solid rgba(255,255,255,0.14);
-    color: rgba(255,255,255,0.75);
-  }
-  @media (max-width: 600px) {
-    .ds-dark-panel { padding: 32px 24px; }
-  }
-
-  /* -- Content sections -- */
-  .content-section { padding: 120px 48px; }
-  .section-title {
-    font-size: 50px;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.05;
-    margin-bottom: 32px;
-  }
-  .section-sub {
-    font-size: 20px;
-    font-weight: 600;
-    margin-bottom: 10px;
-  }
-  .section-body {
-    font-size: 20px;
-    line-height: 1.75;
-    color: var(--text-secondary);
-    margin-bottom: 16px;
-    max-width: 960px;
-  }
-  .arrow-item {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    font-size: 20px;
-    line-height: 1.6;
-    margin-bottom: 10px;
-    max-width: 960px;
-    color: var(--text-secondary);
-  }
-  .arrow-item strong { font-weight: 700; color: var(--text); }
-
-  /* -- Findings Grid -- */
-  .findings-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-    margin-top: 32px;
-  }
-  .finding-card {
-    background: var(--white);
-    border: 1px solid rgba(17,17,17,0.07);
-    border-radius: 16px;
-    padding: 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .finding-icon {
-    width: 40px;
-    height: 40px;
-    background: var(--card-bg);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  .finding-icon svg {
-    width: 20px;
-    height: 20px;
-    stroke: var(--text);
-    transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1);
-  }
-  .finding-card:hover .finding-icon svg {
-    transform: scale(1.2) rotate(10deg);
-  }
-  .finding-card-title {
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--text);
-  }
-  .finding-card-body {
-    font-size: 14px;
-    color: var(--text-muted);
-    line-height: 1.6;
-  }
-
-  /* -- Principles Cards -- */
-  .principles-cards {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-top: 40px;
-  }
-  .principle-card {
-    background: var(--white);
-    border: 1px solid rgba(17,17,17,0.07);
-    border-radius: 16px;
-    padding: 28px 28px 32px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .principle-card:nth-child(5) {
-    grid-column: 1 / -1;
-    max-width: 50%;
-    margin-left: 25%;
-  }
-  .principle-card-title {
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--text);
-  }
-  .principle-card-body {
-    font-size: 14px;
-    color: var(--text-muted);
-    line-height: 1.6;
-  }
-
-  /* -- Feature sections -- */
-  .feature-section {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 90px;
-    align-items: center;
-    padding: 120px 48px;
-  }
-  .feature-section.flip { direction: rtl; }
-  .feature-section.flip > * { direction: ltr; }
-  .feature-img {
-    width: auto;
-    max-width: 300px;
-    max-height: 600px;
-    display: block;
-    border-radius: 44px;
-    box-shadow: 0 40px 80px rgba(0,0,0,0.18);
-  }
-  .feature-img-wrap { display: flex; justify-content: center; align-items: center; }
-
-  /* -- Principles transition -- */
-  .principles-transition {
-    min-height: 400px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 48px;
-  }
-
-  /* -- Back -- */
-  .back-wrap { display: flex; justify-content: center; padding: 40px 48px 80px; }
-  .back-btn { display: inline-flex; align-items: center; gap: 16px; font-size: 20px; font-weight: 400; color: var(--text); text-decoration: none; }
-  .back-circle { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--text); display: grid; place-items: center; flex-shrink: 0; }
-  @keyframes wobble {
-    0%   { transform: rotate(0deg); }
-    20%  { transform: rotate(-8deg); }
-    40%  { transform: rotate(8deg); }
-    60%  { transform: rotate(-5deg); }
-    80%  { transform: rotate(5deg); }
-    100% { transform: rotate(0deg); }
-  }
-  .back-btn:hover .back-circle { animation: wobble 0.5s ease; }
-
-  /* -- Mobile -- */
-  @media (max-width: 900px) {
-    nav { padding: 20px 24px; }
-    .case-hero { grid-template-columns: 1fr; gap: 40px; padding: 100px 24px 80px; }
-    .content-section, .role-section, .journey-section, .ds-section { padding: 80px 24px; }
-    .section-title { font-size: 36px; }
-    .case-hero-title { font-size: 44px; }
-    .role-grid { grid-template-columns: 1fr 1fr; }
-    .findings-grid { grid-template-columns: 1fr; }
-    .principles-cards { grid-template-columns: 1fr; }
-    .principle-card:nth-child(5) { max-width: 100%; margin-left: 0; }
-    .feature-section { grid-template-columns: 1fr; gap: 40px; padding: 60px 24px; }
-    .feature-section.flip { direction: ltr; }
-  }
-
-  @media (max-width: 600px) {
-    .case-hero-title { font-size: 36px; }
-    .case-hero-body { font-size: 18px; }
-    .role-grid { grid-template-columns: 1fr; }
-    .findings-grid { grid-template-columns: 1fr; }
-    .principles-cards { grid-template-columns: 1fr; }
-    .ds-swatches { gap: 8px; }
-    .principles-transition { min-height: 200px; }
-  }
-</style>
-<link rel="stylesheet" href="case-extras.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
 <script src="no-orphans.js" defer></script>
+<script src="case.js" defer></script>
 </head>
 <body>
+<div class="ambient" aria-hidden="true"><i class="l1"></i><i class="l2"></i></div>
 
-<!-- Mobile menu -->
-<div class="mobile-menu" id="mobileMenu">
-  <button class="mobile-menu-close" onclick="closeMobileMenu()">&#x2715;</button>
-  <a href="index.html" onclick="closeMobileMenu()">Home</a>
-  <a href="index.html#work" onclick="closeMobileMenu()">Work</a>
-  <a href="index.html#about" onclick="closeMobileMenu()">About</a>
-  <a href="index.html#contact" onclick="closeMobileMenu()">Contact</a>
-</div>
-
-<nav>
-  <a href="index.html" class="logo">Aleksandra Krivorotko</a>
-  <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="index.html#work">Work</a></li>
-    <li><a href="index.html#about">About</a></li>
-    <li><a href="index.html#contact">Contact</a></li>
-  </ul>
-  <div class="hamburger" onclick="openMobileMenu()"><span></span><span></span><span></span></div>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="index.html#work" class="btn btn-glass nav-back"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 8H3M7 4L3 8l4 4"/></svg>All&nbsp;work</a>
+    <ul class="nav-links">
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="index.html#approach">Approach</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a class="btn btn-primary" href="index.html#contact">Get&nbsp;in&nbsp;touch</a></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+  <a href="index.html#work">Work</a>
+  <a href="index.html#approach">Approach</a>
+  <a href="index.html#about">About</a>
+  <a href="index.html#contact">Contact</a>
 </nav>
 
-<!-- Hero -->
-<div class="case-hero reveal">
-  <div class="case-hero-left">
-    <span class="section-pill">Health &middot; Mobile App</span>
-    <h1 class="case-hero-title">Migraine tracking app</h1>
-  </div>
-  <div class="case-hero-right">
-    <p class="case-hero-body">A&nbsp;mobile app&nbsp;for&nbsp;people living with migraines - helping them track attacks, identify triggers, and&nbsp;reflect on&nbsp;patterns over time. Migraine is&nbsp;not&nbsp;a&nbsp;one-time event, but&nbsp;a&nbsp;recurring condition that affects daily life, productivity, and&nbsp;emotional well-being.</p>
-    <div class="hero-tags">
-      <span class="hero-tag">UX&nbsp;Research</span>
-      <span class="hero-tag">Product Design</span>
-      <span class="hero-tag">Interaction Design</span>
-      <span class="hero-tag">Prototyping</span>
+<main>
+  <!-- Hero -->
+  <section class="c-hero wrap">
+    <h1 class="reveal">A&nbsp;migraine tracker designed for&nbsp;the&nbsp;moment <span class="serif">you're in&nbsp;pain</span></h1>
+    <p class="c-lead reveal">A&nbsp;mobile app&nbsp;for&nbsp;people living with migraines that helps them track attacks, identify triggers and&nbsp;reflect on&nbsp;patterns over time. Migraine isn't a&nbsp;one-time event: it's a&nbsp;recurring condition that affects daily life, work and&nbsp;emotional well-being.</p>
+    <dl class="facts glass reveal">
+      <div><dt>My&nbsp;role</dt><dd>End-to-end product designer</dd></div>
+      <div><dt>Timeline</dt><dd>~5&nbsp;weeks</dd></div>
+      <div><dt>Platform</dt><dd>iOS, health</dd></div>
+      <div><dt>Scope</dt><dd>Research, interaction design, visual language, UI</dd></div>
+    </dl>
+    <figure class="c-cover reveal">
+      <img src="img/migraine-1600.webp" srcset="img/migraine-800.webp 800w, img/migraine-1600.webp 1600w" sizes="(max-width:1280px) 100vw, 1200px" alt="Migraine app home screen on a phone" width="1600" height="926">
+    </figure>
+  </section>
+
+  <!-- Summary -->
+  <section class="c-sec wrap" style="padding-top:clamp(40px,5vw,64px)">
+    <div class="grid g2" style="margin-top:0">
+      <div class="card two glass lift reveal"><h3>Problem</h3><p>People will log&nbsp;attacks, but&nbsp;<strong>logging alone doesn't help them understand their condition</strong>, and&nbsp;most apps fail at&nbsp;the&nbsp;very moment of&nbsp;an&nbsp;attack.</p></div>
+      <div class="card two glass lift reveal"><h3>Outcome</h3><p><strong>One-tap logging</strong> during an&nbsp;attack, <strong>patterns over time</strong>, a&nbsp;<strong>doctor-ready report</strong>, and&nbsp;a&nbsp;calm, low-contrast UI&nbsp;suitable for&nbsp;photosensitivity.</p></div>
     </div>
-    <div class="hero-read-time">
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4l2.5 1.5"/></svg>
-      ~6&nbsp;min&nbsp;read
+  </section>
+
+  <!-- My role -->
+  <section class="c-sec wrap">
+    <h2 class="reveal">My&nbsp;<span class="serif">role</span></h2>
+    <div class="prose reveal"><p>I&nbsp;led&nbsp;the&nbsp;end-to-end product design: from understanding how&nbsp;people actually live with migraines, to&nbsp;defining principles for&nbsp;every interaction, to&nbsp;building high-fidelity screens.</p></div>
+    <div class="grid g3">
+      <div class="card glass lift reveal"><span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 4.5C3 4.5 6 3 10 3s7 1.5 7 1.5V16s-3-1.5-7-1.5S3 16 3 16V4.5z"/><path d="M10 3v12.5"/></svg></span><h3>User research</h3><p>Surveys, interviews and&nbsp;competitive analysis with people who&nbsp;have migraines regularly.</p></div>
+      <div class="card glass lift reveal"><span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M7 3v14M3 7h4"/></svg></span><h3>Problem definition</h3><p>Reframing the&nbsp;product from simple logging to&nbsp;pattern recognition and&nbsp;informed reflection.</p></div>
+      <div class="card glass lift reveal"><span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 2l3.5 5H6.5L10 2zM6.5 7l3.5 11 3.5-11H6.5z"/><path d="M3 7h14"/></svg></span><h3>Design principles</h3><p>5&nbsp;principles for&nbsp;every interaction: minimal effort, calm language, pattern focus and&nbsp;reflection.</p></div>
+      <div class="card glass lift reveal"><span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 2h7l3 3v13H5V2z"/><path d="M12 2v4h3"/><path d="M7 9h6M7 12h6M7 15h4"/></svg></span><h3>End-to-end UX</h3><p>The&nbsp;full experience, from logging an&nbsp;attack to&nbsp;insights, a&nbsp;calendar and&nbsp;doctor-ready reports.</p></div>
+      <div class="card glass lift reveal"><span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="5" y="2" width="10" height="16" rx="2"/><path d="M8 6h4M8 9h4M8 12h2"/></svg></span><h3>UI&nbsp;design</h3><p>High-fidelity mobile screens in&nbsp;a&nbsp;calm, low-contrast visual language for&nbsp;sensitive moments.</p></div>
+      <div class="card glass lift reveal"><span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 3l10 5-4.5 1.5L9 14z"/><path d="M11 11l4 4"/></svg></span><h3>Interaction design</h3><p>Flows for&nbsp;vulnerable moments: one-tap logging, minimal input and&nbsp;friction-free navigation.</p></div>
     </div>
-  </div>
-</div>
+  </section>
 
+  <!-- Journey -->
+  <section class="c-sec wrap">
+    <h2 class="reveal">How&nbsp;the&nbsp;work <span class="serif">unfolded</span></h2>
+    <div class="grid g5">
+      <div class="card four glass lift reveal"><span class="n">01</span><span class="step-phase">Discovery</span><h3>User research</h3><p>Surveys and&nbsp;interviews to&nbsp;learn what people track, when tracking breaks down and&nbsp;how&nbsp;existing tools fail them in&nbsp;vulnerable moments.</p></div>
+      <div class="card four glass lift reveal"><span class="n">02</span><span class="step-phase">Define</span><h3>Problem reframing</h3><p>The&nbsp;core problem wasn't logging but&nbsp;making sense of&nbsp;fragmented data. The&nbsp;goal became pattern recognition, not&nbsp;more records.</p></div>
+      <div class="card four glass lift reveal"><span class="n">03</span><span class="step-phase">Design</span><h3>Principles &amp; visual language</h3><p>5&nbsp;design principles and&nbsp;a&nbsp;calm, low-contrast visual language for&nbsp;a&nbsp;product used during photosensitive episodes.</p></div>
+      <div class="card four glass lift reveal"><span class="n">04</span><span class="step-phase">Build</span><h3>End-to-end flow</h3><p>Attack logging, symptom and&nbsp;trigger selection, calendar and&nbsp;insights, and&nbsp;a&nbsp;doctor-ready report.</p></div>
+      <div class="card four glass lift reveal"><span class="n">05</span><span class="step-phase">Ship</span><h3>High-fidelity prototype</h3><p>Detailed mobile screens, validated against the&nbsp;principles and&nbsp;consistent across every state, especially during an&nbsp;attack.</p></div>
+    </div>
+  </section>
 
-<!-- ── At a glance ── -->
-<div class="glance reveal"><div class="glance-in">
-  <div><h4>My&nbsp;role</h4><p>End-to-end product designer</p></div>
-  <div><h4>Timeline</h4><p>~5&nbsp;weeks</p></div>
-  <div><h4>Platform</h4><p>Health · iOS</p></div>
-  <div><h4>Scope</h4><p>Research, interaction design, visual language, UI</p></div>
-  <div class="tldr"><div><h4>Problem</h4><p>People will log&nbsp;attacks, but&nbsp;<b>logging alone doesn’t help them understand their condition</b>, and&nbsp;most apps fail at&nbsp;the&nbsp;moment of&nbsp;an&nbsp;attack.</p></div><div><h4>Outcome</h4><p><b>One-tap logging</b> during an&nbsp;attack, pattern insights over time, a&nbsp;<b>doctor-ready report</b>, and&nbsp;a&nbsp;calm, low-contrast UI&nbsp;suitable for&nbsp;photosensitivity.</p></div></div>
-</div></div>
+  <!-- Problem -->
+  <section class="c-sec wrap">
+    <h2 class="reveal">The&nbsp;<span class="serif">problem</span></h2>
+    <div class="prose reveal">
+      <p>People with migraines often <strong>struggle to&nbsp;understand their own&nbsp;condition over time</strong>. Existing apps are&nbsp;either too&nbsp;complex for&nbsp;the&nbsp;moments when people are&nbsp;most vulnerable, or&nbsp;too&nbsp;simple to&nbsp;offer value beyond logging. The&nbsp;gap&nbsp;is&nbsp;between <strong>tracking information</strong> and&nbsp;actually <strong>learning from it</strong>.</p>
+    </div>
+    <div class="points">
+      <div class="point glass reveal">Understanding what <strong>triggers</strong> their attacks.</div>
+      <div class="point glass reveal">Tracking episodes <strong>consistently</strong> over time.</div>
+      <div class="point glass reveal">Reflecting on&nbsp;<strong>patterns</strong> in&nbsp;a&nbsp;meaningful way.</div>
+      <div class="point glass reveal">Sharing <strong>structured information</strong> with doctors.</div>
+    </div>
+  </section>
 
-<!-- My Role -->
-<div class="role-section reveal">
-  <span class="section-pill">My&nbsp;Role</span>
-  <h2 class="section-title">Research to&nbsp;prototype</h2>
-  <p class="section-body">I&nbsp;led&nbsp;the&nbsp;end-to-end product design - from understanding how&nbsp;people with migraines actually live with their condition, to&nbsp;defining principles that guide every interaction, to&nbsp;building high-fidelity screens.</p>
-  <div class="role-grid">
-    <div class="role-card">
-      <div class="role-icon">
-        <!-- Open book -->
-        <svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5C3 4.5 6 3 10 3s7 1.5 7 1.5V16s-3-1.5-7-1.5S3 16 3 16V4.5z"/><path d="M10 3v12.5"/></svg>
+  <!-- Research -->
+  <section class="c-sec wrap">
+    <h2 class="reveal">Research <span class="serif">approach</span></h2>
+    <div class="prose reveal"><p>The&nbsp;goal was&nbsp;to&nbsp;understand not&nbsp;only <strong>what people track</strong>, but&nbsp;<strong>why</strong>, <strong>when tracking breaks down</strong>, and&nbsp;how&nbsp;existing tools fail to&nbsp;support meaningful reflection.</p></div>
+    <div class="grid g4">
+      <div class="card two glass lift reveal"><h3>Desk research</h3><p>Migraine patterns and&nbsp;digital health tools.</p></div>
+      <div class="card two glass lift reveal"><h3>Surveys</h3><p>With people who&nbsp;live with migraines.</p></div>
+      <div class="card two glass lift reveal"><h3>User interviews</h3><p>Triggers, habits and&nbsp;pain points.</p></div>
+      <div class="card two glass lift reveal"><h3>Competitive analysis</h3><p>Health and&nbsp;tracking apps.</p></div>
+    </div>
+    <h3 class="reveal" style="margin-top:clamp(40px,5vw,64px);font-size:clamp(24px,2.4vw,32px);letter-spacing:-.03em;font-weight:600">What I&nbsp;found</h3>
+    <div class="grid g4" style="margin-top:20px">
+      <div class="card two glass lift reveal"><h3>Trigger overload</h3><p>Triggers are&nbsp;numerous and&nbsp;overlap, so&nbsp;it's hard to&nbsp;tell which ones really matter.</p></div>
+      <div class="card two glass lift reveal"><h3>Invisible external factors</h3><p>Weather changes matter for&nbsp;many people, yet&nbsp;tools rarely track or&nbsp;connect them.</p></div>
+      <div class="card two glass lift reveal"><h3>Screen avoidance during attacks</h3><p>During an&nbsp;attack people avoid screens, so&nbsp;classic tracking flows fail exactly when needed.</p></div>
+      <div class="card two glass lift reveal"><h3>Isolation and&nbsp;no&nbsp;feedback</h3><p>Many feel alone with migraines and&nbsp;lack clear information or&nbsp;feedback about their condition.</p></div>
+    </div>
+  </section>
+
+  <!-- Reframing -->
+  <section class="c-sec wrap">
+    <h2 class="reveal">Problem <span class="serif">reframing</span></h2>
+    <div class="prose reveal">
+      <p>People are&nbsp;generally willing to&nbsp;log&nbsp;episodes, but&nbsp;<strong>logging alone doesn't help them understand their condition</strong>. The&nbsp;real challenge is&nbsp;making sense of&nbsp;fragmented data across time, triggers and&nbsp;personal context, while people have <strong>limited cognitive and&nbsp;physical energy</strong>.</p>
+    </div>
+    <div class="statement glass reveal">
+      <p>Not&nbsp;how&nbsp;to&nbsp;track migraines, but&nbsp;how&nbsp;to&nbsp;help people <span class="serif">recognize patterns.</span></p>
+      <small>Less effort in&nbsp;vulnerable moments, and&nbsp;scattered data turned into clear, actionable understanding.</small>
+    </div>
+  </section>
+
+  <!-- Principles -->
+  <section class="c-sec wrap">
+    <h2 class="reveal">Design <span class="serif">principles</span></h2>
+    <div class="grid g5">
+      <div class="card glass lift reveal"><span class="n">01</span><h3>Reduce effort in&nbsp;vulnerable moments</h3><p>An&nbsp;attack limits cognitive and&nbsp;physical energy, so&nbsp;the&nbsp;experience asks for&nbsp;minimal input.</p></div>
+      <div class="card glass lift reveal"><span class="n">02</span><h3>Patterns over isolated events</h3><p>Trends matter more than single logs: summaries, correlations and&nbsp;recurring patterns come first.</p></div>
+      <div class="card glass lift reveal"><span class="n">03</span><h3>Make data clearer</h3><p>Overlapping triggers need clear structure that helps people interpret, not&nbsp;just accumulate.</p></div>
+      <div class="card glass lift reveal"><span class="n">04</span><h3>Keep the&nbsp;visual language calm</h3><p>Calm, low-contrast and&nbsp;functional: essential during photosensitivity.</p></div>
+      <div class="card glass lift reveal"><span class="n">05</span><h3>Support reflection and&nbsp;sharing</h3><p>Tracking pays off&nbsp;when it&nbsp;helps people reflect and&nbsp;prepare structured insights for&nbsp;doctors.</p></div>
+    </div>
+  </section>
+
+  <!-- Visual language -->
+  <section class="c-sec wrap">
+    <h2 class="reveal">Visual <span class="serif">language</span></h2>
+    <div class="prose reveal"><p>A&nbsp;<strong>dark, low-contrast palette</strong> built for&nbsp;moments of&nbsp;vulnerability. Every colour choice puts <strong>calm</strong> first, reducing visual stress during photosensitive episodes.</p></div>
+    <div class="ds-dark reveal">
+      <div>
+        <h3>Colour palette</h3>
+        <div class="swatches">
+          <div class="sw"><i style="background:#0A0C19"></i><b>Background</b><span>#0A0C19</span></div>
+          <div class="sw"><i style="background:#353A4D"></i><b>Surface</b><span>#353A4D</span></div>
+          <div class="sw"><i style="background:#B1BEDF"></i><b>Icon</b><span>#B1BEDF</span></div>
+          <div class="sw"><i style="background:#DFDBFF"></i><b>Accent</b><span>#DFDBFF</span></div>
+          <div class="sw"><i style="background:#FFFFFF"></i><b>White</b><span>#FFFFFF</span></div>
+        </div>
       </div>
-      <div class="role-card-title">User Research</div>
-      <div class="role-card-body">Surveys, interviews, and&nbsp;competitive analysis with people who&nbsp;experience migraines regularly</div>
-    </div>
-    <div class="role-card">
-      <div class="role-icon">
-        <!-- Frame / layout -->
-        <svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M7 3v14M3 7h4"/></svg>
+      <div>
+        <h3>Typeface: Aeonik Pro</h3>
+        <div class="type-row"><span class="lbl">Display</span><span class="smp" style="font-size:40px;font-weight:400;letter-spacing:-.02em;line-height:1.1">Calm in&nbsp;every moment.</span><span class="spec">48&nbsp;· Regular</span></div>
+        <div class="type-row"><span class="lbl">Heading</span><span class="smp" style="font-size:28px;font-weight:400;letter-spacing:-.01em">Calm in&nbsp;every moment.</span><span class="spec">28&nbsp;· Regular</span></div>
+        <div class="type-row"><span class="lbl">Body</span><span class="smp" style="font-size:17px;font-weight:300">Calm in&nbsp;every moment.</span><span class="spec">17&nbsp;· Light</span></div>
+        <div class="type-row"><span class="lbl">Label</span><span class="smp" style="font-size:13px;font-weight:500;letter-spacing:.02em">Calm in&nbsp;every moment.</span><span class="spec">13&nbsp;· Medium</span></div>
       </div>
-      <div class="role-card-title">Problem Definition</div>
-      <div class="role-card-body">Reframing the&nbsp;product from simple logging to&nbsp;a&nbsp;tool for&nbsp;pattern recognition and&nbsp;informed reflection</div>
-    </div>
-    <div class="role-card">
-      <div class="role-icon">
-        <!-- Diamond / principles -->
-        <svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2l3.5 5H6.5L10 2zM6.5 7l3.5 11 3.5-11H6.5z"/><path d="M3 7h14"/></svg>
-      </div>
-      <div class="role-card-title">Design Principles</div>
-      <div class="role-card-body">5&nbsp;principles governing every interaction - minimal effort, calm language, pattern focus, and&nbsp;reflection</div>
-    </div>
-    <div class="role-card">
-      <div class="role-icon">
-        <!-- Document with lines -->
-        <svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h7l3 3v13H5V2z"/><path d="M12 2v4h3"/><path d="M7 9h6M7 12h6M7 15h4"/></svg>
-      </div>
-      <div class="role-card-title">End-to-End UX</div>
-      <div class="role-card-body">Designed the&nbsp;full experience from attack logging to&nbsp;insights, calendar view, and&nbsp;doctor-ready reports</div>
-    </div>
-    <div class="role-card">
-      <div class="role-icon">
-        <!-- Phone / UI -->
-        <svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="10" height="16" rx="2"/><path d="M8 6h4M8 9h4M8 12h2"/></svg>
-      </div>
-      <div class="role-card-title">UI&nbsp;Design</div>
-      <div class="role-card-body">High-fidelity mobile screens built around a&nbsp;calm, low-contrast visual language for&nbsp;sensitive moments</div>
-    </div>
-    <div class="role-card">
-      <div class="role-icon">
-        <!-- Sparkle / interaction -->
-        <svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v3M10 15v3M2 10h3M15 10h3M4.2 4.2l2.1 2.1M13.7 13.7l2.1 2.1M4.2 15.8l2.1-2.1M13.7 6.3l2.1-2.1"/><circle cx="10" cy="10" r="2.5"/></svg>
-      </div>
-      <div class="role-card-title">Interaction Design</div>
-      <div class="role-card-body">Optimized flows for&nbsp;moments of&nbsp;vulnerability - one-tap logging, minimal input, and&nbsp;friction-free navigation</div>
-    </div>
-  </div>
-</div>
-
-<!-- The Journey -->
-<div class="journey-section reveal">
-  <span class="section-pill">The&nbsp;Journey</span>
-  <h2 class="section-title">How&nbsp;the&nbsp;work unfolded</h2>
-  <p class="journey-meta">~5&nbsp;weeks</p>
-  <div class="journey-list">
-    <div class="journey-item">
-      <div class="journey-dot"></div>
-      <div class="journey-phase">Discovery</div>
-      <div class="journey-title">User Research</div>
-      <div class="journey-desc">Conducted surveys and&nbsp;interviews with migraine sufferers to&nbsp;understand not&nbsp;only what they track, but&nbsp;when tracking breaks down and&nbsp;how&nbsp;existing tools fail them during vulnerable moments.</div>
-    </div>
-    <div class="journey-item">
-      <div class="journey-dot"></div>
-      <div class="journey-phase">Define</div>
-      <div class="journey-title">Problem Reframing</div>
-      <div class="journey-desc">Identified that the&nbsp;core problem was&nbsp;not&nbsp;logging itself but&nbsp;making sense of&nbsp;fragmented data. Reframed the&nbsp;product vision: the&nbsp;challenge is&nbsp;helping users recognize patterns, not&nbsp;accumulate records.</div>
-    </div>
-    <div class="journey-item">
-      <div class="journey-dot"></div>
-      <div class="journey-phase">Design</div>
-      <div class="journey-title">Principles and&nbsp;Visual Language</div>
-      <div class="journey-desc">Defined 5&nbsp;design principles for&nbsp;the&nbsp;experience and&nbsp;established a&nbsp;calm, low-contrast visual language - essential for&nbsp;a&nbsp;product used during photosensitive episodes.</div>
-    </div>
-    <div class="journey-item">
-      <div class="journey-dot"></div>
-      <div class="journey-phase">Build</div>
-      <div class="journey-title">End-to-End Flow</div>
-      <div class="journey-desc">Designed the&nbsp;full product - attack logging, symptom and&nbsp;trigger selection, calendar and&nbsp;insights view, and&nbsp;a&nbsp;doctor-ready report generator.</div>
-    </div>
-    <div class="journey-item">
-      <div class="journey-dot"></div>
-      <div class="journey-phase">Ship</div>
-      <div class="journey-title">High-Fidelity Prototype</div>
-      <div class="journey-desc">Built detailed mobile screens and&nbsp;validated all&nbsp;flows against the&nbsp;5&nbsp;design principles, ensuring consistency across every state - especially during active migraine episodes.</div>
-    </div>
-  </div>
-</div>
-
-<!-- Problem -->
-<div class="content-section reveal">
-  <span class="section-pill">Problem</span>
-  <h2 class="section-title">Problem definition</h2>
-  <p class="section-body">People experiencing migraines often struggle with understanding their own&nbsp;condition over time.</p>
-  <p class="section-body">Many existing solutions either feel too&nbsp;complex when users are&nbsp;at&nbsp;their most vulnerable, or&nbsp;too&nbsp;simplistic to&nbsp;provide real value beyond logging data. This creates a&nbsp;gap&nbsp;between <strong>tracking information</strong> and&nbsp;actually <strong>learning from it</strong>.</p>
-  <div style="margin-top:24px">
-    <div class="arrow-item"><span>&#8594;</span><span>Understanding what <strong>triggers</strong> their attacks</span></div>
-    <div class="arrow-item"><span>&#8594;</span><span>Tracking episodes <strong>consistently</strong> over time</span></div>
-    <div class="arrow-item"><span>&#8594;</span><span>Reflecting on&nbsp;<strong>patterns</strong> in&nbsp;a&nbsp;meaningful way</span></div>
-    <div class="arrow-item"><span>&#8594;</span><span>Sharing <strong>structured information</strong> with doctors</span></div>
-  </div>
-</div>
-
-<!-- Research -->
-<div class="content-section reveal">
-  <span class="section-pill">Research</span>
-  <h2 class="section-title">Research approach</h2>
-  <p class="section-body">The&nbsp;goal was&nbsp;to&nbsp;understand not&nbsp;only what users track, but&nbsp;why, at&nbsp;which moments tracking breaks down, and&nbsp;how&nbsp;existing tools fail to&nbsp;support meaningful reflection.</p>
-  <div style="margin-top:24px">
-    <div class="arrow-item"><span>&#8594;</span><span>Desk research on&nbsp;migraine patterns and&nbsp;digital health tools</span></div>
-    <div class="arrow-item"><span>&#8594;</span><span>Surveys with people suffering from migraines</span></div>
-    <div class="arrow-item"><span>&#8594;</span><span>User interviews exploring triggers, habits, and&nbsp;pain points</span></div>
-    <div class="arrow-item"><span>&#8594;</span><span>Competitive analysis of&nbsp;health and&nbsp;tracking apps</span></div>
-  </div>
-</div>
-
-<!-- Problem reframing -->
-<div class="content-section reveal">
-  <span class="section-pill">Research Outcome</span>
-  <h2 class="section-title">Problem reframing</h2>
-  <p class="section-body">After synthesizing the&nbsp;research insights, it&nbsp;became clear that the&nbsp;core problem was&nbsp;not&nbsp;migraine tracking itself.</p>
-  <p class="section-body">People are&nbsp;generally willing to&nbsp;log&nbsp;episodes, but&nbsp;logging alone does not&nbsp;help them understand their condition. The&nbsp;real challenge lies in&nbsp;making sense of&nbsp;fragmented data across time, triggers, and&nbsp;personal context - especially when users have limited cognitive and&nbsp;physical energy.</p>
-  <p class="section-body">The&nbsp;problem, therefore, is&nbsp;not&nbsp;how&nbsp;to&nbsp;track migraines, but&nbsp;how&nbsp;to&nbsp;help users <strong>recognize patterns</strong>, <strong>reduce effort during vulnerable moments</strong>, and&nbsp;<strong>transform scattered information into clear and&nbsp;actionable understanding</strong>.</p>
-</div>
-
-<!-- Key insights -->
-<div class="content-section reveal">
-  <span class="section-pill">Key&nbsp;Insights</span>
-  <h2 class="section-title">What I&nbsp;found</h2>
-  <div class="findings-grid">
-    <div class="finding-card">
-      <div class="finding-card-title">Trigger overload</div>
-      <div class="finding-card-body">Migraine triggers are&nbsp;numerous and&nbsp;often overlap, making it&nbsp;difficult for&nbsp;users to&nbsp;identify which factors genuinely affect their condition over time.</div>
-    </div>
-    <div class="finding-card">
-      <div class="finding-card-title">Invisible external factors</div>
-      <div class="finding-card-body">Environmental factors such as&nbsp;weather changes play a&nbsp;significant role for&nbsp;many users, yet&nbsp;are&nbsp;rarely tracked or&nbsp;meaningfully connected to&nbsp;migraine patterns in&nbsp;existing tools.</div>
-    </div>
-    <div class="finding-card">
-      <div class="finding-card-title">Screen avoidance during attacks</div>
-      <div class="finding-card-body">During a&nbsp;migraine attack, users avoid screens and&nbsp;complex interactions, making traditional tracking flows ineffective at&nbsp;the&nbsp;exact moment they are&nbsp;needed most.</div>
-    </div>
-    <div class="finding-card">
-      <div class="finding-card-title">Isolation and&nbsp;lack of&nbsp;feedback</div>
-      <div class="finding-card-body">Many users feel isolated in&nbsp;managing migraines and&nbsp;lack access to&nbsp;clear, up-to-date information or&nbsp;meaningful feedback about their condition.</div>
-    </div>
-  </div>
-</div>
-
-<!-- Design principles -->
-<div class="content-section reveal">
-  <span class="section-pill">Design Principles</span>
-  <h2 class="section-title">Design principles</h2>
-  <div class="principles-cards">
-    <div class="principle-card">
-      <div class="principle-card-title">Reduce effort during vulnerable moments</div>
-      <div class="principle-card-body">Migraine attacks limit users' cognitive and&nbsp;physical energy. The&nbsp;experience prioritizes minimal input and&nbsp;avoids unnecessary interactions when users need simplicity most.</div>
-    </div>
-    <div class="principle-card">
-      <div class="principle-card-title">Prioritize patterns over isolated events</div>
-      <div class="principle-card-body">Single logs are&nbsp;less valuable than understanding trends over time. The&nbsp;interface focuses on&nbsp;summaries, correlations, and&nbsp;recurring patterns rather than individual entries.</div>
-    </div>
-    <div class="principle-card">
-      <div class="principle-card-title">Make data clearer</div>
-      <div class="principle-card-body">The&nbsp;overlap of&nbsp;triggers and&nbsp;data points requires clear structure that helps users interpret their condition rather than simply accumulate records.</div>
-    </div>
-    <div class="principle-card">
-      <div class="principle-card-title">Maintain a&nbsp;calm visual language</div>
-      <div class="principle-card-body">Visual restraint supports users during sensitive moments. The&nbsp;interface stays calm, low-contrast, and&nbsp;functional - especially important during photosensitivity.</div>
-    </div>
-    <div class="principle-card">
-      <div class="principle-card-title">Support reflection and&nbsp;data sharing</div>
-      <div class="principle-card-body">Tracking becomes truly valuable when it&nbsp;supports reflection and&nbsp;communication. The&nbsp;product helps users visualize patterns and&nbsp;prepare structured insights to&nbsp;share with doctors.</div>
-    </div>
-  </div>
-</div>
-
-<!-- Principles transition -->
-<div class="principles-transition reveal">
-  <p style="font-size:20px; font-weight:500; color:#111111; text-align:center; font-family:'Manrope',sans-serif;">These principles guided the&nbsp;design decisions below &#8595;</p>
-</div>
-
-<!-- Design System -->
-<div class="ds-section reveal">
-  <span class="section-pill">Design System</span>
-  <h2 class="section-title">Visual language</h2>
-  <p class="section-body" style="margin-bottom:48px;">A&nbsp;dark, low-contrast palette built for&nbsp;moments of&nbsp;vulnerability. Every color choice prioritizes calm - reducing visual stress during photosensitive migraine episodes.</p>
-
-  <p class="ds-colors-label">Color palette</p>
-  <div class="ds-swatches">
-    <div class="ds-swatch">
-      <div class="ds-swatch-block" style="background:#0A0C19;"></div>
-      <div class="ds-swatch-name">Background</div>
-      <div class="ds-swatch-hex">#0A0C19</div>
-    </div>
-    <div class="ds-swatch">
-      <div class="ds-swatch-block" style="background:#353A4D;"></div>
-      <div class="ds-swatch-name">Surface</div>
-      <div class="ds-swatch-hex">#353A4D</div>
-    </div>
-    <div class="ds-swatch">
-      <div class="ds-swatch-block" style="background:#B1BEDF;"></div>
-      <div class="ds-swatch-name">Icon</div>
-      <div class="ds-swatch-hex">#B1BEDF</div>
-    </div>
-    <div class="ds-swatch">
-      <div class="ds-swatch-block" style="background:#DFDBFF;"></div>
-      <div class="ds-swatch-name">Accent</div>
-      <div class="ds-swatch-hex">#DFDBFF</div>
-    </div>
-    <div class="ds-swatch">
-      <div class="ds-swatch-block" style="background:#FFFFFF; border: 1px solid rgba(0,0,0,0.06);"></div>
-      <div class="ds-swatch-name">White</div>
-      <div class="ds-swatch-hex">#FFFFFF</div>
-    </div>
-  </div>
-
-  <div class="ds-dark-panel">
-    <p class="ds-font-label">Typeface &mdash; Aeonik PRO</p>
-    <div class="ds-type-table">
-      <div class="ds-type-row">
-        <span class="ds-type-label">Display</span>
-        <span class="ds-type-sample" style="font-size:48px; font-weight:400; letter-spacing:-0.02em;">Calm in&nbsp;every moment.</span>
-        <span class="ds-type-spec">48px / 400&nbsp;/ -0.02em</span>
-      </div>
-      <div class="ds-type-row">
-        <span class="ds-type-label">Heading</span>
-        <span class="ds-type-sample" style="font-size:28px; font-weight:400; letter-spacing:-0.01em;">Calm in&nbsp;every moment.</span>
-        <span class="ds-type-spec">28px / 400&nbsp;/ -0.01em</span>
-      </div>
-      <div class="ds-type-row">
-        <span class="ds-type-label">Body</span>
-        <span class="ds-type-sample" style="font-size:17px; font-weight:300; line-height:1.6;">Calm in&nbsp;every moment.</span>
-        <span class="ds-type-spec">17px / 300&nbsp;/ 1.6</span>
-      </div>
-      <div class="ds-type-row">
-        <span class="ds-type-label">Label</span>
-        <span class="ds-type-sample" style="font-size:13px; font-weight:500; letter-spacing:0.02em;">Calm in&nbsp;every moment.</span>
-        <span class="ds-type-spec">13px / 500&nbsp;/ 0.02em</span>
+      <div class="ds-ui" aria-label="Interface components">
+        <span class="pill on">Ophthalmological aura</span><span class="pill on">Vomiting</span><span class="pill">Stress</span><span class="pill">Weather changes</span>
+        <span class="gap"></span>
+        <span class="cta">End&nbsp;migraine</span><span class="cta ghost">⊕ Add&nbsp;symptoms</span>
       </div>
     </div>
+  </section>
 
-    <div class="ds-components-row" style="margin-top:48px;">
-      <span class="ds-pill-preview selected">Ophthalmological aura</span>
-      <span class="ds-pill-preview">Vomiting</span>
-      <span class="ds-pill-preview">Stress</span>
-      <span class="ds-pill-preview">Weather changes</span>
+  <!-- Product -->
+  <section class="c-sec wrap">
+    <h2 class="reveal">The&nbsp;<span class="serif">product</span></h2>
+    <div class="prose reveal"><p>Four moments, from the&nbsp;first sign of&nbsp;pain to&nbsp;a&nbsp;conversation with a&nbsp;doctor.</p></div>
+
+    <div class="feature reveal">
+      <div>
+        <h3>Beginning of&nbsp;a&nbsp;migraine</h3>
+        <div class="prose"><p>When an&nbsp;attack begins, <strong>attention and&nbsp;visual tolerance drop</strong>, so&nbsp;tracking should take <strong>as&nbsp;little effort as&nbsp;possible</strong>. The&nbsp;screen focuses on&nbsp;<strong>a&nbsp;single primary action</strong>, with the&nbsp;option to&nbsp;add&nbsp;symptoms.</p></div>
+        <p class="guided">Guided by: Reduce effort in&nbsp;vulnerable moments, Keep the&nbsp;visual language calm</p>
+      </div>
+      <div class="f-media"><img loading="lazy" src="img/c2-start.webp" alt="Migraine in progress screen with a timer and an End migraine button" width="720" height="1498"></div>
     </div>
-    <div class="ds-components-row" style="margin-top:16px;">
-      <button class="ds-btn-preview">End&nbsp;migraine</button>
-      <button class="ds-btn-preview secondary">&#x2295;&nbsp; Add&nbsp;symptoms</button>
+
+    <div class="feature flip reveal">
+      <div>
+        <h3>Symptoms and&nbsp;triggers</h3>
+        <div class="prose"><p>Migraine depends on&nbsp;<strong>many overlapping factors</strong>, and&nbsp;people struggle to&nbsp;see&nbsp;which triggers really matter. Symptoms and&nbsp;triggers live in&nbsp;<strong>a&nbsp;separate section</strong> with <strong>quick, customisable selection</strong>, which makes the&nbsp;data <strong>more reliable and&nbsp;easier to&nbsp;analyse</strong> over time.</p></div>
+        <p class="guided">Guided by: Patterns over isolated events, Make data clearer</p>
+      </div>
+      <div class="f-media"><img loading="lazy" src="img/c2-symptoms.webp" alt="Symptom and trigger selection screen" width="720" height="1498"></div>
     </div>
-  </div>
-</div>
 
-<!-- 1. Beginning of a migraine -->
-<div class="feature-section reveal">
-  <div>
-    <span class="section-pill">Product</span>
-    <h2 class="section-title">Beginning of&nbsp;a&nbsp;migraine</h2>
-    <p class="section-sub">One&nbsp;tap&nbsp;to&nbsp;start, minimal input during pain</p>
-    <div class="arrow-item" style="margin-bottom:6px"><span>&#8594;</span><span><strong>Reduce effort during vulnerable moments</strong></span></div>
-    <div class="arrow-item" style="margin-bottom:24px"><span>&#8594;</span><span><strong>Maintain a&nbsp;calm visual language</strong></span></div>
-    <p class="section-body">When a&nbsp;migraine attack begins, users' cognitive abilities and&nbsp;visual sensitivity are&nbsp;reduced. At&nbsp;this moment, tracking should require as&nbsp;little effort as&nbsp;possible.</p>
-    <p class="section-body">The&nbsp;interface focuses on&nbsp;a&nbsp;single primary action, with the&nbsp;option to&nbsp;add&nbsp;symptoms.</p>
-  </div>
-  <div class="feature-img-wrap">
-    <img class="feature-img" src="migraine-1.png" alt="Beginning of a migraine"/>
-  </div>
-</div>
-
-<!-- 2. Symptoms and triggers -->
-<div class="feature-section flip reveal">
-  <div>
-    <h2 class="section-title">Symptoms and&nbsp;triggers</h2>
-    <p class="section-sub">Quick selection, fully customisable</p>
-    <div class="arrow-item" style="margin-bottom:6px"><span>&#8594;</span><span><strong>Prioritize patterns</strong></span></div>
-    <div class="arrow-item" style="margin-bottom:24px"><span>&#8594;</span><span><strong>Make data clearer</strong></span></div>
-    <p class="section-body">Migraine is&nbsp;influenced by&nbsp;multiple, often overlapping factors, but&nbsp;users struggle to&nbsp;understand which triggers are&nbsp;truly relevant for&nbsp;them.</p>
-    <p class="section-body">Symptoms and&nbsp;triggers are&nbsp;organized in&nbsp;a&nbsp;separate section. This approach makes the&nbsp;data more reliable and&nbsp;easier to&nbsp;analyze over time.</p>
-  </div>
-  <div class="feature-img-wrap">
-    <img class="feature-img" src="migraine-4.png" alt="Symptoms and triggers"/>
-  </div>
-</div>
-
-<!-- 3. Insights and patterns -->
-<div class="feature-section reveal">
-  <div>
-    <h2 class="section-title">Calendar</h2>
-    <p class="section-sub">Visual history of&nbsp;all&nbsp;episodes</p>
-    <div class="arrow-item" style="margin-bottom:6px"><span>&#8594;</span><span><strong>Prioritize patterns</strong></span></div>
-    <div class="arrow-item" style="margin-bottom:24px"><span>&#8594;</span><span><strong>Support reflection and&nbsp;data sharing</strong></span></div>
-    <p class="section-body">Individual migraine entries offer limited value if&nbsp;taken out&nbsp;of&nbsp;context. The&nbsp;calendar section displays all&nbsp;past events in&nbsp;two&nbsp;different views to&nbsp;make it&nbsp;easier to&nbsp;explore personal data.</p>
-    <p class="section-body">The&nbsp;insights section highlights recurring patterns, correlations, and&nbsp;trends - helping users understand what influences their migraines and&nbsp;supports informed reflection.</p>
-  </div>
-  <div class="feature-img-wrap">
-    <img class="feature-img" src="migraine-2.png" alt="Calendar and patterns"/>
-  </div>
-</div>
-
-<!-- 4. Reports -->
-<div class="feature-section flip reveal">
-  <div>
-    <h2 class="section-title">Insights &amp; Reports</h2>
-    <p class="section-sub">Doctor-ready insights at&nbsp;one&nbsp;tap</p>
-    <div class="arrow-item" style="margin-bottom:6px"><span>&#8594;</span><span><strong>Make data clearer</strong></span></div>
-    <div class="arrow-item" style="margin-bottom:24px"><span>&#8594;</span><span><strong>Support reflection and&nbsp;data sharing</strong></span></div>
-    <p class="section-body">Many users struggle to&nbsp;clearly communicate their migraine history during medical visits. This product transforms personal tracking data into a&nbsp;structured report that can&nbsp;be&nbsp;reviewed or&nbsp;shared with a&nbsp;healthcare professional.</p>
-    <p class="section-body">This reduces reliance on&nbsp;memory and&nbsp;turns personal data into actionable information.</p>
-  </div>
-  <div class="feature-img-wrap">
-    <img class="feature-img" src="migraine-3.png" alt="Insights and reports"/>
-  </div>
-</div>
-
-<!-- Results -->
-<div class="content-section reveal">
-  <span class="section-pill">Outcomes</span>
-  <h2 class="section-title">Results</h2>
-  <p class="section-body">This concept explores how&nbsp;a&nbsp;measured, research-driven UX&nbsp;approach can&nbsp;support people living with migraine - going beyond simple episode tracking.</p>
-  <p class="section-body">The&nbsp;resulting experience focuses on:</p>
-  <div style="margin-top:24px">
-    <div class="arrow-item"><span>&#8594;</span><span>Reducing interaction effort during migraine episodes</span></div>
-    <div class="arrow-item"><span>&#8594;</span><span>Helping users recognize patterns over time</span></div>
-    <div class="arrow-item"><span>&#8594;</span><span>Supporting informed conversations with doctors</span></div>
-    <div class="arrow-item"><span>&#8594;</span><span>Maintaining a&nbsp;calm interface during moments of&nbsp;vulnerability</span></div>
-  </div>
-</div>
-
-<!-- Back -->
-<!-- ── Next case ── -->
-<div class="next-case reveal">
-  <a href="florence-case-study.html">
-    <div class="txt"><span class="lbl">Next case study</span><div class="ttl">A&nbsp;Year of&nbsp;Florence: 13M&nbsp;tourists, 370K residents</div><span class="go">Read next →</span></div>
-    <img src="img/florence-800.webp" alt="">
-  </a>
-  <a class="all" href="index.html#work">← All&nbsp;work</a>
-</div>
-
-<div class="back-wrap reveal">
-  <a href="#" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;" class="back-btn">
-    Back to&nbsp;top
-    <div class="back-circle">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-        <path d="M8 13V3M3 8l5-5 5 5"/>
-      </svg>
+    <div class="feature reveal">
+      <div>
+        <h3>Calendar</h3>
+        <div class="prose"><p>A&nbsp;single entry means little out&nbsp;of&nbsp;context. The&nbsp;calendar shows <strong>all&nbsp;past episodes in&nbsp;two&nbsp;views</strong>, so&nbsp;people can&nbsp;<strong>explore their history</strong>, while insights highlight <strong>recurring patterns, correlations and&nbsp;trends</strong> that support informed reflection.</p></div>
+        <p class="guided">Guided by: Patterns over isolated events, Support reflection and&nbsp;sharing</p>
+      </div>
+      <div class="f-media"><img loading="lazy" src="img/c2-calendar.webp" alt="Calendar screen with the history of episodes" width="720" height="1497"></div>
     </div>
-  </a>
-</div>
 
-<script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) entry.target.classList.add('visible');
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+    <div class="feature flip reveal">
+      <div>
+        <h3>Insights &amp; reports</h3>
+        <div class="prose"><p>Many people struggle to&nbsp;describe their migraine history at&nbsp;a&nbsp;medical visit. The&nbsp;app&nbsp;turns tracking data into <strong>a&nbsp;structured report</strong> that can&nbsp;be&nbsp;<strong>shared with a&nbsp;doctor in&nbsp;one&nbsp;tap</strong>, which <strong>reduces reliance on&nbsp;memory</strong> and&nbsp;makes personal data actionable.</p></div>
+        <p class="guided">Guided by: Make data clearer, Support reflection and&nbsp;sharing</p>
+      </div>
+      <div class="f-media"><img loading="lazy" src="img/c2-insights.webp" alt="Insights screen with a chart and a Share report button" width="720" height="1497"></div>
+    </div>
+  </section>
 
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-</script>
+  <!-- Results -->
+  <section class="c-sec wrap">
+    <div class="reflect glass reveal">
+      <h2>A&nbsp;calm tool that helps people <span class="serif">understand their migraines.</span></h2>
+      <p>This concept shows how&nbsp;a&nbsp;measured, research-driven approach can&nbsp;support people living with migraine beyond simple tracking: <strong>less effort during an&nbsp;attack</strong>, <strong>patterns visible over time</strong>, <strong>better conversations with doctors</strong> and&nbsp;<strong>a&nbsp;calm interface</strong> for&nbsp;the&nbsp;most vulnerable moments.</p>
+    </div>
 
-<script>
-  function openMobileMenu() {
-    document.getElementById('mobileMenu').classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeMobileMenu() {
-    document.getElementById('mobileMenu').classList.remove('open');
-    document.body.style.overflow = '';
-  }
-</script>
+    <a class="next glass lift reveal" href="florence-case-study.html">
+      <div class="txt">
+        <span class="lbl">Next case study</span>
+        <h3>A&nbsp;Year of&nbsp;Florence: 13M&nbsp;tourists, 370K residents</h3>
+        <span class="go">Read next <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </div>
+      <div class="img"><img loading="lazy" src="img/florence-800.webp" alt="" width="800" height="494"></div>
+    </a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Aleksandra Krivorotko</span>
+    <a class="to-top" href="#">Back to&nbsp;top&nbsp;<i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg></i></a>
+  </div>
+</footer>
 </body>
 </html>

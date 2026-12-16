@@ -4,7 +4,7 @@
    including text that scripts insert later. */
 (function () {
   var SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, CODE: 1, PRE: 1, SVG: 1 };
-  var RE = /(^|[\s(“"‘—])([A-Za-z0-9&+−]{1,3}) +(?=\S)/g;
+  var RE = /(^|[\s(“"‘—])([A-Za-z0-9&+−]{1,3}(?:['’][a-z]{1,2})?) +(?=\S)/g;
   var NUM = /(^|\s)([−+\-]?\d[\d.,]*[%×]?) +(?=\S)/g;
 
   function fixText(node) {

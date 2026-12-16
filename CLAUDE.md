@@ -23,3 +23,11 @@ How it is enforced:
 
 ## Case study pages
 Redesigned case pages use the shared `case.css` and `case.js` (same tokens, glass, ambient light and nav as the homepage). case-1.html is the reference layout: nav starts with a glass "← All work" button instead of the name; hero with facts panel and cover, Problem/Outcome, My role, process, problem, research, insights, vision statement, principles, design system, product features, flow, impact, reflection, next case.
+
+All three case pages (case-1, case-2, florence-case-study) use this template. Agreed details:
+- Body text is black; grey only for inactive nav links, footer copyright and small labels inside cards.
+- Product screens: original mockups, no panel behind them, border-radius 44px, soft shadow, max 300px wide.
+- Product feature text uses three styles only: title, one paragraph with key ideas in bold, then "Guided by: ..." in black.
+- Impact numbers: no cards; large light numbers with bold labels (original style).
+- Closing thought sits in one glass `.reflect` block; "Back to top" is a plain black arrow.
+- Products with a dark UI show their design system in `.ds-dark`.
