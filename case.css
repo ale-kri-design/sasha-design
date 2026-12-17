@@ -245,3 +245,19 @@ iframe.embed{display:block;width:100%;height:82svh;border:0;background:#F5F5F5}
 
 /* Inline data-legend dot */
 .dot{display:inline-block;width:.6em;height:.6em;border-radius:50%;vertical-align:.05em;margin:0 .15em}
+
+/* Icon list: scannable items without card backgrounds */
+.iconlist{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px;margin-top:clamp(28px,3vw,40px)}
+.iconlist li{display:flex;gap:16px;align-items:center}
+.iconlist .ico{flex-shrink:0;margin:0}
+.iconlist p{font-size:18px;line-height:1.45;color:var(--ink)}
+
+/* Editorial rows: large statement on the left, explanation on the right */
+.rows{margin-top:clamp(20px,2.5vw,32px)}
+.row2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,4vw,64px);align-items:baseline;padding:clamp(18px,2.4vw,28px) 0}
+.row2 h3{font-size:clamp(24px,2.6vw,34px);font-weight:500;letter-spacing:-.03em;line-height:1.15}
+.row2 p{font-size:18px;line-height:1.55;color:var(--ink)}
+@media (max-width:820px){
+  .iconlist{grid-template-columns:1fr;gap:20px}
+  .row2{grid-template-columns:1fr;gap:8px}
+}
