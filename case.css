@@ -261,3 +261,15 @@ iframe.embed{display:block;width:100%;height:82svh;border:0;background:#F5F5F5}
   .iconlist{grid-template-columns:1fr;gap:20px}
   .row2{grid-template-columns:1fr;gap:8px}
 }
+
+/* Duotone icons on a tinted glass tile (colours of the ambient light) */
+.dico{flex-shrink:0;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;
+  background:linear-gradient(140deg,rgba(214,224,246,.9),rgba(232,224,246,.9));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.6),0 10px 24px -14px rgba(76,82,170,.45);
+  backdrop-filter:saturate(170%) blur(16px);-webkit-backdrop-filter:saturate(170%) blur(16px)}
+.dico svg{width:26px;height:26px;fill:none;stroke:#3F4596;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.dico svg .f{fill:#6C72D6;fill-opacity:.3}
+.dico svg .n{stroke:none}
+.iconlist li{gap:18px}
+.rt{display:flex;align-items:center;gap:18px}
+.row2{align-items:center}
