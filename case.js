@@ -42,6 +42,19 @@
     });
   });
 
+  // Findings bubbles: pop in one by one, then float gently
+  var bub = document.getElementById('bubbles');
+  if (bub) {
+    var bo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        bub.classList.add('in'); bo.disconnect();
+        if (!reduce) setTimeout(function () { bub.classList.add('float'); }, 1600);
+      });
+    }, { threshold: .25 });
+    bo.observe(bub);
+  }
+
   // Gentle reveal on scroll
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
