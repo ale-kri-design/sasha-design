@@ -3,1101 +3,305 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI-assisted document workflows - S_DESIGN</title>
+<title>AI-assisted document workflows — Aleksandra Krivorotko, Senior Product Designer</title>
+<meta name="description" content="Case study: reframing a B2B document app from storage to AI-assisted decision support.">
+<meta property="og:title" content="Turning a document archive into a decision-making tool">
+<meta property="og:image" content="img/og.jpg">
+<meta name="theme-color" content="#F5F5F7">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231D1D1F'/><text x='50%' y='54%' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='40' fill='%23F5F5F7'>A</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #F5F5F5;
-    --text: #111111;
-    --text-muted: #666666;
-    --text-secondary: #333333;
-    --card-bg: #EDEDED;
-    --white: #FFFFFF;
-    --font: 'Manrope', sans-serif;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font);
-    font-size: 16px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* ── Nav ── */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 24px 48px;
-    background: rgba(245,245,245,0.9);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-  }
-  .logo { font-size: 15px; font-weight: 700; letter-spacing: 0.02em; text-decoration: none; color: var(--text); }
-  .logo span { font-weight: 300; }
-  .nav-links { display: flex; gap: 40px; list-style: none; }
-  .nav-links a { font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-decoration: none; color: var(--text); transition: opacity 0.2s; }
-  .nav-links a:hover { opacity: 0.5; }
-
-  /* ── Hamburger ── */
-  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
-  .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--text); }
-  .mobile-menu {
-    display: none;
-    position: fixed; inset: 0;
-    background: var(--bg);
-    z-index: 200;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 40px;
-  }
-  .mobile-menu.open { display: flex; }
-  .mobile-menu a { font-size: 32px; font-weight: 500; text-decoration: none; color: var(--text); letter-spacing: -0.01em; }
-  .mobile-menu-close { position: absolute; top: 24px; right: 24px; font-size: 28px; cursor: pointer; background: none; border: none; color: var(--text); font-family: var(--font); }
-  @media (max-width: 768px) {
-    .hamburger { display: flex; }
-    .nav-links { display: none; }
-  }
-
-  /* ── Scroll reveal ── */
-  .reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-
-  /* ── Section pill ── */
-  .section-pill {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text);
-    background: rgba(17,17,17,0.05);
-    border: 1px solid rgba(17,17,17,0.18);
-    border-radius: 99px;
-    padding: 5px 14px;
-    margin-bottom: 20px;
-    align-self: flex-start;
-  }
-
-  /* ── Hero ── */
-  .case-hero {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 90px;
-    align-items: flex-start;
-    padding: 140px 48px 120px;
-  }
-  .case-hero-left { display: flex; flex-direction: column; gap: 12px; }
-  .case-hero-title {
-    font-size: 64px;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.05;
-  }
-  .case-hero-right {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    gap: 20px;
-    padding-top: 40px;
-  }
-  .case-hero-body {
-    font-size: 24px;
-    font-weight: 300;
-    line-height: 1.6;
-    color: var(--text);
-  }
-  .hero-read-time {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 14px;
-    color: var(--text-muted);
-  }
-  .hero-tags {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .hero-tag {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text);
-    background: rgba(17,17,17,0.05);
-    border: 1px solid rgba(17,17,17,0.18);
-    border-radius: 99px;
-    padding: 4px 12px;
-  }
-
-  /* ── My Role section ── */
-  .role-section {
-    padding: 120px 48px;
-  }
-  .role-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-top: 40px;
-  }
-  .role-card {
-    background: var(--white);
-    border: 1px solid rgba(17,17,17,0.07);
-    border-radius: 16px;
-    padding: 28px 28px 32px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .role-icon {
-    width: 40px;
-    height: 40px;
-    background: var(--card-bg);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  .role-icon svg {
-    width: 20px;
-    height: 20px;
-    stroke: var(--text);
-    transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1);
-  }
-  .role-card:hover .role-icon svg {
-    transform: scale(1.2) rotate(10deg);
-  }
-  .role-card-title {
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--text);
-  }
-  .role-card-body {
-    font-size: 14px;
-    color: var(--text-muted);
-    line-height: 1.6;
-  }
-
-  /* ── Journey timeline ── */
-  .journey-section {
-    padding: 120px 48px;
-  }
-  .journey-meta {
-    font-size: 14px;
-    color: var(--text-muted);
-    margin-bottom: 48px;
-  }
-  .journey-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    position: relative;
-    padding-left: 32px;
-  }
-  .journey-list::before {
-    content: '';
-    position: absolute;
-    left: 8px;
-    top: 8px;
-    bottom: 8px;
-    width: 1.5px;
-    background: var(--card-bg);
-  }
-  .journey-item {
-    position: relative;
-    padding: 0 0 48px 32px;
-  }
-  .journey-item:last-child { padding-bottom: 0; }
-  .journey-dot {
-    position: absolute;
-    left: -32px;
-    top: 4px;
-    width: 16px;
-    height: 16px;
-    border: 1.5px solid var(--text);
-    border-radius: 50%;
-    background: var(--bg);
-  }
-  .journey-phase {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-bottom: 6px;
-  }
-  .journey-title {
-    font-size: 20px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    margin-bottom: 6px;
-    color: var(--text);
-  }
-  .journey-desc {
-    font-size: 16px;
-    color: var(--text-secondary);
-    line-height: 1.6;
-    max-width: 640px;
-  }
-
-  /* ── Design System section ── */
-  .ds-section {
-    padding: 120px 48px;
-  }
-  .ds-colors-label {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 16px;
-    letter-spacing: 0.02em;
-  }
-  .ds-swatches {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 48px;
-  }
-  .ds-swatch {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    min-width: 80px;
-  }
-  .ds-swatch-block {
-    width: 80px;
-    height: 80px;
-    border-radius: 12px;
-    border: 1px solid rgba(0,0,0,0.06);
-  }
-  .ds-swatch-name {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--text);
-  }
-  .ds-swatch-hex {
-    font-size: 11px;
-    color: var(--text-muted);
-  }
-  .ds-type-table {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    border-top: 1px solid var(--card-bg);
-  }
-  .ds-type-row {
-    display: flex;
-    align-items: baseline;
-    gap: 32px;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--card-bg);
-  }
-  .ds-type-label {
-    font-size: 12px;
-    color: var(--text-muted);
-    font-weight: 500;
-    min-width: 80px;
-    flex-shrink: 0;
-  }
-  .ds-type-sample {
-    color: var(--text);
-    font-family: var(--font);
-    line-height: 1.1;
-  }
-  .ds-type-spec {
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-left: auto;
-    flex-shrink: 0;
-    white-space: nowrap;
-  }
-
-  /* ── Content sections ── */
-  .content-section { padding: 120px 48px; }
-  .section-title {
-    font-size: 50px;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.05;
-    margin-bottom: 32px;
-  }
-  .section-sub {
-    font-size: 18px;
-    font-weight: 600;
-    margin-bottom: 10px;
-  }
-  .section-body {
-    font-size: 20px;
-    line-height: 1.75;
-    color: var(--text-secondary);
-    margin-bottom: 16px;
-    max-width: 960px;
-  }
-  .arrow-item {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    font-size: 20px;
-    line-height: 1.6;
-    margin-bottom: 10px;
-    max-width: 960px;
-    color: var(--text-secondary);
-  }
-  .arrow-item strong { font-weight: 700; color: var(--text); }
-
-  /* ── Feature sections ── */
-  .feature-section {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 90px;
-    align-items: center;
-    padding: 120px 48px;
-  }
-  .feature-section.flip { direction: rtl; }
-  .feature-section.flip > * { direction: ltr; }
-  .feature-img {
-    width: auto;
-    max-width: 300px;
-    max-height: 600px;
-    display: block;
-    border-radius: 44px;
-    box-shadow: 0 40px 80px rgba(0,0,0,0.18);
-  }
-  .feature-img-wrap { display: flex; justify-content: center; align-items: center; }
-
-  /* ── Insight blocks ── */
-  .insight-block { margin-top: 32px; max-width: 760px; }
-  .insight-block + .insight-block { margin-top: 40px; }
-  .insight-row { display: flex; gap: 16px; margin-bottom: 6px; font-size: 20px; line-height: 1.6; }
-  .insight-key { font-weight: 700; min-width: 120px; flex-shrink: 0; }
-  .insight-val { color: var(--text-secondary); }
-
-  /* ── Findings Grid ── */
-  .findings-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-top: 32px;
-  }
-  .finding-card {
-    background: var(--white);
-    border: 1px solid rgba(17,17,17,0.07);
-    border-radius: 16px;
-    padding: 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .finding-icon {
-    width: 40px;
-    height: 40px;
-    background: var(--card-bg);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  .finding-icon svg {
-    width: 20px;
-    height: 20px;
-    stroke: var(--text);
-    transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1);
-  }
-  .finding-card:hover .finding-icon svg {
-    transform: scale(1.2) rotate(10deg);
-  }
-  .finding-card-title {
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--text);
-  }
-  .finding-card-body {
-    font-size: 14px;
-    color: var(--text-muted);
-    line-height: 1.6;
-  }
-
-  /* ── Principles Cards ── */
-  .principles-cards {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-top: 40px;
-  }
-  .principle-card {
-    background: var(--white);
-    border: 1px solid rgba(17,17,17,0.07);
-    border-radius: 16px;
-    padding: 28px 28px 32px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .principle-card:nth-child(5) {
-    grid-column: 1 / -1;
-    max-width: 50%;
-    margin-left: 25%;
-  }
-  .principle-card-title {
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--text);
-  }
-  .principle-card-body {
-    font-size: 14px;
-    color: var(--text-muted);
-    line-height: 1.6;
-  }
-
-  /* ── Flow ── */
-  .flow-wrap { display: flex; flex-direction: column; align-items: stretch; margin-top: 40px; overflow-x: auto; }
-  .flow-row-nodes { display: flex; align-items: stretch; }
-  .flow-row-descs { display: flex; align-items: flex-start; }
-  .flow-step { display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 0; }
-  .flow-node { background: var(--white); border: 1.5px solid rgba(0,0,0,0.1); border-radius: 99px; padding: 14px 16px; font-size: 13px; font-weight: 600; text-align: center; min-height: 72px; height: auto; display: flex; align-items: center; justify-content: center; line-height: 1.35; width: 100%; }
-  .flow-desc { font-size: 11px; color: var(--text-muted); text-align: center; line-height: 1.4; flex: 1; padding: 10px 4px 0; min-width: 0; }
-  .flow-arrow { display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 16px; flex-shrink: 0; width: 32px; min-height: 72px; }
-
-  /* ── Stat grid ── */
-  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 16px; margin-top: 40px; }
-  .stat-number { font-size: 96px; font-weight: 300; letter-spacing: -0.03em; line-height: 1; margin-bottom: 12px; }
-  .stat-label { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
-  .stat-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
-
-  /* ── Quote block ── */
-  .quote-block {
-    background: var(--text);
-    color: white;
-    border-radius: 16px;
-    padding: 48px 56px;
-    margin: 48px 0;
-    text-align: center;
-  }
-  .quote-text {
-    font-size: 24px;
-    font-weight: 500;
-    line-height: 1.5;
-    letter-spacing: -0.01em;
-  }
-  .quote-sub {
-    font-size: 15px;
-    color: rgba(255,255,255,0.6);
-    margin-top: 12px;
-  }
-
-  /* ── Back ── */
-  .back-wrap { display: flex; justify-content: center; padding: 40px 48px 80px; }
-  .back-btn { display: inline-flex; align-items: center; gap: 16px; font-size: 20px; font-weight: 400; color: var(--text); text-decoration: none; }
-  .back-circle { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--text); display: grid; place-items: center; flex-shrink: 0; }
-  @keyframes wobble {
-    0%   { transform: rotate(0deg); }
-    20%  { transform: rotate(-8deg); }
-    40%  { transform: rotate(8deg); }
-    60%  { transform: rotate(-5deg); }
-    80%  { transform: rotate(5deg); }
-    100% { transform: rotate(0deg); }
-  }
-  .back-btn:hover .back-circle { animation: wobble 0.5s ease; }
-
-  /* ── Mobile ── */
-  @media (max-width: 900px) {
-    nav { padding: 20px 24px; }
-    .case-hero { grid-template-columns: 1fr; gap: 40px; padding: 100px 24px 80px; }
-    .content-section, .role-section, .journey-section, .ds-section { padding: 80px 24px; }
-    .section-title { font-size: 36px; }
-    .case-hero-title { font-size: 44px; }
-    .role-grid { grid-template-columns: 1fr 1fr; }
-    .findings-grid { grid-template-columns: 1fr; }
-    .principles-cards { grid-template-columns: 1fr; }
-    .principle-card:nth-child(5) { max-width: 100%; margin-left: 0; }
-    .stat-grid { gap: 32px; }
-    .feature-section { grid-template-columns: 1fr; gap: 40px; padding: 60px 24px; }
-    .feature-section.flip { direction: ltr; }
-    .quote-block { padding: 32px 24px; }
-    .quote-text { font-size: 18px; }
-  }
-
-  @media (max-width: 600px) {
-    .case-hero-title { font-size: 36px; }
-    .case-hero-body { font-size: 18px; }
-    .role-grid { grid-template-columns: 1fr; }
-    .findings-grid { grid-template-columns: 1fr; }
-    .principles-cards { grid-template-columns: 1fr; }
-    .stat-number { font-size: 56px; }
-    .ds-swatches { gap: 8px; }
-    .flow-wrap { flex-direction: column; align-items: center; overflow-x: visible; }
-    .flow-row-nodes { flex-direction: column; align-items: center; width: 100%; }
-    .flow-row-descs { display: none; }
-    .flow-node { width: 100% !important; max-width: 320px; border-radius: 99px !important; height: auto !important; padding: 16px 24px !important; font-size: 16px !important; text-align: center; }
-    .flow-arrow { width: auto !important; height: 40px !important; justify-content: center; padding: 0 !important; transform: rotate(90deg); }
-  }
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<script src="no-orphans.js" defer></script>
+<script src="case.js" defer></script>
 </head>
 <body>
+<div class="ambient" aria-hidden="true"><i class="l1"></i><i class="l2"></i></div>
 
-<!-- Mobile menu -->
-<div class="mobile-menu" id="mobileMenu">
-  <button class="mobile-menu-close" onclick="closeMobileMenu()">✕</button>
-  <a href="index.html#home" onclick="closeMobileMenu()">HOME</a>
-  <a href="index.html#works" onclick="closeMobileMenu()">WORKS</a>
-  <a href="index.html#about-me" onclick="closeMobileMenu()">ABOUT ME</a>
-  <a href="index.html#contacts" onclick="closeMobileMenu()">CONTACTS</a>
-</div>
-
-<nav>
-  <a href="index.html" class="logo">S_<span>DESIGN</span></a>
-  <ul class="nav-links">
-    <li><a href="index.html#home">HOME</a></li>
-    <li><a href="index.html#works">WORKS</a></li>
-    <li><a href="index.html#about-me">ABOUT ME</a></li>
-    <li><a href="index.html#contacts">CONTACTS</a></li>
-  </ul>
-  <div class="hamburger" onclick="openMobileMenu()"><span></span><span></span><span></span></div>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="index.html#work" class="btn btn-glass nav-back"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 8H3M7 4L3 8l4 4"/></svg>All&nbsp;work</a>
+    <ul class="nav-links">
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="index.html#approach">Approach</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a class="btn btn-primary" href="index.html#contact">Get&nbsp;in&nbsp;touch</a></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+  <a href="index.html#work">Work</a>
+  <a href="index.html#approach">Approach</a>
+  <a href="index.html#about">About</a>
+  <a href="index.html#contact">Contact</a>
 </nav>
 
-<!-- ── Hero ── -->
-<div class="case-hero reveal">
-  <div class="case-hero-left">
-    <span class="section-pill">B2B · Mobile & Tablet</span>
-    <h1 class="case-hero-title">AI-assisted document workflows</h1>
-  </div>
-  <div class="case-hero-right">
-    <p class="case-hero-body">A B2B mobile and tablet application for corporate teams working with large volumes of documents. The product supports scanning, organization, and understanding of documents - helping users move from raw files to informed decisions.</p>
-    <div class="hero-tags">
-      <span class="hero-tag">UX Research</span>
-      <span class="hero-tag">Product Design</span>
-      <span class="hero-tag">AI Strategy</span>
-      <span class="hero-tag">Prototyping</span>
-    </div>
-    <div class="hero-read-time">
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4l2.5 1.5"/></svg>
-      ~7 min read
-    </div>
-  </div>
-</div>
+<main>
+  <!-- Hero -->
+  <section class="c-hero wrap">
+    <h1 class="reveal">Turning a&nbsp;document archive into a&nbsp;<span class="serif">decision-making tool</span></h1>
+    <p class="c-lead reveal">A&nbsp;B2B&nbsp;mobile and&nbsp;tablet app&nbsp;for&nbsp;corporate teams working with large volumes of&nbsp;documents. It&nbsp;supports scanning, organizing and&nbsp;understanding documents, helping people move from raw&nbsp;files to&nbsp;informed decisions.</p>
+    <dl class="facts glass reveal">
+      <div><dt>My&nbsp;role</dt><dd>Lead product designer, end&nbsp;to&nbsp;end</dd></div>
+      <div><dt>Timeline</dt><dd>~6&nbsp;weeks</dd></div>
+      <div><dt>Platform</dt><dd>iOS&nbsp;mobile &amp; tablet, B2B</dd></div>
+      <div><dt>Scope</dt><dd>Research, AI&nbsp;strategy, principles, UI</dd></div>
+    </dl>
+    <figure class="c-cover reveal">
+      <img src="img/ai-docs-1600.webp" srcset="img/ai-docs-800.webp 800w, img/ai-docs-1600.webp 1600w" sizes="(max-width:1280px) 100vw, 1200px" alt="Document scanning screen of the app on a phone" width="1600" height="1067">
+    </figure>
+  </section>
 
-<!-- ── My Role ── -->
-<div class="role-section reveal">
-  <span class="section-pill">My Role</span>
-  <h2 class="section-title">From research to prototype</h2>
-  <p class="section-body">I led the end-to-end product design - from understanding how teams actually use documents, to defining principles that guide every AI interaction, to building high-fidelity screens.</p>
-  <div class="role-grid">
-    <div class="role-card">
-      <div class="role-icon">
-        <!-- Open book -->
-        <svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5C3 4.5 6 3 10 3s7 1.5 7 1.5V16s-3-1.5-7-1.5S3 16 3 16V4.5z"/><path d="M10 3v12.5"/></svg>
-      </div>
-      <div class="role-card-title">User Research</div>
-      <div class="role-card-body">Contextual inquiry, semi-structured interviews, and task analysis with document-heavy teams</div>
+  <!-- Summary -->
+  <section class="c-sec wrap" style="padding-top:clamp(40px,5vw,64px)">
+    <div class="grid g2" style="margin-top:0">
+      <div class="card two glass lift reveal"><h3>Problem</h3><p>Corporate teams store documents every day&nbsp;but&nbsp;<strong>can't reliably reuse them to&nbsp;make decisions</strong>. Structure decays and&nbsp;context is&nbsp;lost after saving.</p></div>
+      <div class="card two glass lift reveal"><h3>Outcome</h3><p>The&nbsp;product moved from storage to&nbsp;<strong>decision support</strong>: 7&nbsp;AI&nbsp;touchpoints guided by&nbsp;5&nbsp;principles. Estimated <strong>−40% time searching</strong> and&nbsp;<strong>−30% manual actions</strong>.</p></div>
     </div>
-    <div class="role-card">
-      <div class="role-icon">
-        <!-- Frame / layout -->
-        <svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M7 3v14M3 7h4"/></svg>
-      </div>
-      <div class="role-card-title">Problem Definition</div>
-      <div class="role-card-body">Reframing the product vision - from document storage to decision-making support</div>
-    </div>
-    <div class="role-card">
-      <div class="role-icon">
-        <!-- Diamond / principles -->
-        <svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2l3.5 5H6.5L10 2zM6.5 7l3.5 11 3.5-11H6.5z"/><path d="M3 7h14"/></svg>
-      </div>
-      <div class="role-card-title">Design Principles</div>
-      <div class="role-card-body">5 principles governing every AI interaction - transparency, control, proactivity, clarity, and automation</div>
-    </div>
-    <div class="role-card">
-      <div class="role-icon">
-        <!-- Document with lines -->
-        <svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h7l3 3v13H5V2z"/><path d="M12 2v4h3"/><path d="M7 9h6M7 12h6M7 15h4"/></svg>
-      </div>
-      <div class="role-card-title">End-to-End UX</div>
-      <div class="role-card-body">Designed the full document lifecycle with 7 AI-powered touchpoints from scan to action</div>
-    </div>
-    <div class="role-card">
-      <div class="role-icon">
-        <svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="10" height="16" rx="2"/><path d="M8 6h4M8 9h4M8 12h2"/></svg>
-      </div>
-      <div class="role-card-title">UI Design</div>
-      <div class="role-card-body">High-fidelity screens for mobile and tablet - clean, information-dense, and frictionless</div>
-    </div>
-    <div class="role-card">
-      <div class="role-icon">
-        <!-- Sparkle / AI -->
-        <svg viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v3M10 15v3M2 10h3M15 10h3M4.2 4.2l2.1 2.1M13.7 13.7l2.1 2.1M4.2 15.8l2.1-2.1M13.7 6.3l2.1-2.1"/><circle cx="10" cy="10" r="2.5"/></svg>
-      </div>
-      <div class="role-card-title">AI Strategy</div>
-      <div class="role-card-body">Defined where AI assists without overriding - always explainable, always editable</div>
-    </div>
-  </div>
-</div>
+  </section>
 
-<!-- ── The Journey ── -->
-<div class="journey-section reveal">
-  <span class="section-pill">The Journey</span>
-  <h2 class="section-title">How the work unfolded</h2>
-  <p class="journey-meta">~6 weeks</p>
-  <div class="journey-list">
-    <div class="journey-item">
-      <div class="journey-dot"></div>
-      <div class="journey-phase">Discovery</div>
-      <div class="journey-title">User Research</div>
-      <div class="journey-desc">Observed how corporate teams search, save, and extract information from documents. Conducted task analysis and semi-structured interviews to surface real friction points.</div>
+  <!-- My role -->
+  <section class="c-sec wrap">
+    <h2 class="reveal">My&nbsp;<span class="serif">role</span></h2>
+    <div class="prose reveal"><p>I&nbsp;led&nbsp;the&nbsp;end-to-end product design: from understanding how&nbsp;teams actually use&nbsp;documents, to&nbsp;defining principles for&nbsp;every AI&nbsp;interaction, to&nbsp;building high-fidelity screens.</p></div>
+    <div class="grid g3">
+      <div class="card glass lift reveal"><span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 4.5C3 4.5 6 3 10 3s7 1.5 7 1.5V16s-3-1.5-7-1.5S3 16 3 16V4.5z"/><path d="M10 3v12.5"/></svg></span><h3>User research</h3><p>Contextual inquiry, semi-structured interviews and&nbsp;task analysis with document-heavy teams.</p></div>
+      <div class="card glass lift reveal"><span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M7 3v14M3 7h4"/></svg></span><h3>Problem definition</h3><p>Reframing the&nbsp;product vision from document storage to&nbsp;decision-making support.</p></div>
+      <div class="card glass lift reveal"><span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 2l3.5 5H6.5L10 2zM6.5 7l3.5 11 3.5-11H6.5z"/><path d="M3 7h14"/></svg></span><h3>Design principles</h3><p>5&nbsp;principles for&nbsp;every AI&nbsp;interaction: transparency, control, proactivity, clarity and&nbsp;automation.</p></div>
+      <div class="card glass lift reveal"><span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 2h7l3 3v13H5V2z"/><path d="M12 2v4h3"/><path d="M7 9h6M7 12h6M7 15h4"/></svg></span><h3>End-to-end UX</h3><p>The&nbsp;full document lifecycle, with 7&nbsp;AI-powered touchpoints from scan to&nbsp;action.</p></div>
+      <div class="card glass lift reveal"><span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="5" y="2" width="10" height="16" rx="2"/><path d="M8 6h4M8 9h4M8 12h2"/></svg></span><h3>UI&nbsp;design</h3><p>High-fidelity screens for&nbsp;mobile and&nbsp;tablet: clean, information-dense, frictionless.</p></div>
+      <div class="card glass lift reveal"><span class="ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 2v3M10 15v3M2 10h3M15 10h3M4.2 4.2l2.1 2.1M13.7 13.7l2.1 2.1M4.2 15.8l2.1-2.1M13.7 6.3l2.1-2.1"/><circle cx="10" cy="10" r="2.5"/></svg></span><h3>AI&nbsp;strategy</h3><p>Where AI&nbsp;assists without overriding: always explainable, always editable.</p></div>
     </div>
-    <div class="journey-item">
-      <div class="journey-dot"></div>
-      <div class="journey-phase">Define</div>
-      <div class="journey-title">Problem Framing</div>
-      <div class="journey-desc">Identified 3 core breakdowns in document workflows. Reframed the product vision: users don't need better storage - they need a system that turns documents into decisions.</div>
-    </div>
-    <div class="journey-item">
-      <div class="journey-dot"></div>
-      <div class="journey-phase">Design</div>
-      <div class="journey-title">Principles & AI Strategy</div>
-      <div class="journey-desc">Defined 5 design principles governing every AI touchpoint. Mapped where intelligence should intervene, suggest, and stay silent.</div>
-    </div>
-    <div class="journey-item">
-      <div class="journey-dot"></div>
-      <div class="journey-phase">Build</div>
-      <div class="journey-title">End-to-End Flow</div>
-      <div class="journey-desc">Designed 7 AI-powered features across the full document lifecycle - from scanning and recognition to Q&A and next-step suggestions.</div>
-    </div>
-    <div class="journey-item">
-      <div class="journey-dot"></div>
-      <div class="journey-phase">Ship</div>
-      <div class="journey-title">High-Fidelity Prototype</div>
-      <div class="journey-desc">Built detailed screens for mobile and tablet. Validated flows against design principles and ensured consistency across all AI interaction states.</div>
-    </div>
-  </div>
-</div>
+  </section>
 
-<!-- ── Problem ── -->
-<div class="content-section reveal">
-  <span class="section-pill">Problem</span>
-  <h2 class="section-title">Problem definition</h2>
-  <p class="section-body">Teams store documents, but <strong>can't reliably use them later</strong> to make decisions.</p>
-  <p class="section-body">In document-heavy teams, files are scanned, uploaded, and archived daily. Over time, <strong>structure breaks</strong>, <strong>context is lost</strong>, and <strong>documents stop supporting real work</strong>.</p>
-  <div style="margin-top:24px">
-    <div class="arrow-item"><span>→</span><span><strong>Documents</strong> are saved but <strong>rarely reused</strong></span></div>
-    <div class="arrow-item"><span>→</span><span>Finding relevant information <strong>takes too long</strong></span></div>
-    <div class="arrow-item"><span>→</span><span>Manual folder structures <strong>don't scale</strong> over time</span></div>
-    <div class="arrow-item"><span>→</span><span>Teams make decisions based on <strong>outdated</strong> or <strong>incomplete documents</strong></span></div>
-  </div>
-</div>
+  <!-- Journey -->
+  <section class="c-sec wrap">
+    <h2 class="reveal">How&nbsp;the&nbsp;work <span class="serif">unfolded</span></h2>
+    <div class="grid g5">
+      <div class="card four glass lift reveal"><span class="n">01</span><span class="step-phase">Discovery</span><h3>User research</h3><p>Observed how&nbsp;corporate teams search, save and&nbsp;extract information from documents. Task analysis and&nbsp;interviews surfaced the&nbsp;real friction points.</p></div>
+      <div class="card four glass lift reveal"><span class="n">02</span><span class="step-phase">Define</span><h3>Problem framing</h3><p>Found 3&nbsp;core breakdowns in&nbsp;document workflows. Users don't need better storage; they need a&nbsp;system that turns documents into decisions.</p></div>
+      <div class="card four glass lift reveal"><span class="n">03</span><span class="step-phase">Design</span><h3>Principles &amp; AI&nbsp;strategy</h3><p>Defined 5&nbsp;principles for&nbsp;every AI&nbsp;touchpoint and&nbsp;mapped where intelligence should step in, suggest or&nbsp;stay silent.</p></div>
+      <div class="card four glass lift reveal"><span class="n">04</span><span class="step-phase">Build</span><h3>End-to-end flow</h3><p>Designed 7&nbsp;AI-powered features across the&nbsp;document lifecycle, from scanning and&nbsp;recognition to&nbsp;Q&amp;A and&nbsp;next steps.</p></div>
+      <div class="card four glass lift reveal"><span class="n">05</span><span class="step-phase">Ship</span><h3>High-fidelity prototype</h3><p>Detailed screens for&nbsp;mobile and&nbsp;tablet, validated against the&nbsp;principles and&nbsp;consistent across all&nbsp;AI&nbsp;states.</p></div>
+    </div>
+  </section>
 
-<!-- ── Research ── -->
-<div class="content-section reveal">
-  <span class="section-pill">Discovery</span>
-  <h2 class="section-title">Key research methods</h2>
-  <p class="section-body">To understand how documents are actually used in daily work, I focused on <strong>real workflows</strong>, <strong>behaviors</strong>, and <strong>decision moments</strong> rather than demographics.</p>
-  <div style="margin-top:24px; margin-bottom:32px">
-    <div class="arrow-item"><span>→</span><span><strong>Contextual inquiry</strong> through observing how professionals <strong>search</strong> and <strong>extract information</strong></span></div>
-    <div class="arrow-item"><span>→</span><span><strong>Task analysis</strong> focused on <strong>document workflows</strong>, <strong>friction points</strong>, and <strong>decision moments</strong></span></div>
-    <div class="arrow-item"><span>→</span><span>Semi-structured <strong>interviews</strong> to understand <strong>mental models</strong>, <strong>habits</strong>, and <strong>expectations</strong></span></div>
-    <div class="arrow-item"><span>→</span><span><strong>Comparative analysis</strong> of scanning, storage, and retrieval tools to identify gaps</span></div>
-  </div>
-  <p class="section-sub">What I found:</p>
-  <div class="findings-grid">
-    <div class="finding-card">
-      <div class="finding-card-title">Hunting, not reading</div>
-      <div class="finding-card-body">Users scan for specific answers - they rarely read documents top to bottom</div>
+  <!-- Problem -->
+  <section class="c-sec wrap">
+    <h2 class="reveal">The&nbsp;<span class="serif">problem</span></h2>
+    <div class="prose reveal">
+      <p>Teams store documents but&nbsp;<strong>can't reliably use&nbsp;them later to&nbsp;make decisions</strong>. Files are&nbsp;scanned and&nbsp;archived daily, yet&nbsp;over time <strong>structure breaks</strong>, <strong>context is&nbsp;lost</strong> and&nbsp;documents stop supporting real work.</p>
     </div>
-    <div class="finding-card">
-      <div class="finding-card-title">Structure degrades</div>
-      <div class="finding-card-body">Folder naming becomes inconsistent over time; finding files relies on memory, not system</div>
+    <div class="points">
+      <div class="point glass reveal">Documents are&nbsp;saved but&nbsp;<strong>rarely reused</strong>.</div>
+      <div class="point glass reveal">Finding relevant information <strong>takes too&nbsp;long</strong>.</div>
+      <div class="point glass reveal">Manual folder structures <strong>don't scale</strong> over time.</div>
+      <div class="point glass reveal">Decisions rely on&nbsp;<strong>outdated or&nbsp;incomplete documents</strong>.</div>
     </div>
-    <div class="finding-card">
-      <div class="finding-card-title">Lost after saving</div>
-      <div class="finding-card-body">Once a file is archived, users lose context. They don't know what to do with it next</div>
-    </div>
-  </div>
-</div>
+  </section>
 
-<!-- ── Insights ── -->
-<div class="content-section reveal">
-  <span class="section-pill">Research Insights</span>
-  <h2 class="section-title">Research Insights &amp; AI Opportunities</h2>
-  <p class="section-body">These insights directly informed the design principles and the <strong>role of AI</strong> across the product:</p>
-  <div class="insight-block">
-    <div class="insight-row"><span class="insight-key">1st Insight:</span><span class="insight-val">Documents are used as inputs for decisions</span></div>
-    <div class="insight-row"><span class="insight-key">Decision:</span><span class="insight-val">Make "answers" the primary unit, not files</span></div>
-    <div class="insight-row"><span class="insight-key">AI role:</span><span class="insight-val">Summary, highlighting decision-relevant information, connecting related documents</span></div>
-  </div>
-  <div class="insight-block">
-    <div class="insight-row"><span class="insight-key">2nd Insight:</span><span class="insight-val">Manual organization does not scale over time</span></div>
-    <div class="insight-row"><span class="insight-key">Decision:</span><span class="insight-val">Proactive suggestions at save-time</span></div>
-    <div class="insight-row"><span class="insight-key">AI role:</span><span class="insight-val">Automated classification, smart folders, context-based suggestions</span></div>
-  </div>
-  <div class="insight-block">
-    <div class="insight-row"><span class="insight-key">3rd Insight:</span><span class="insight-val">The document's place in the workflow is unclear</span></div>
-    <div class="insight-row"><span class="insight-key">Decision:</span><span class="insight-val">"Next step" prompts + related context</span></div>
-    <div class="insight-row"><span class="insight-key">AI role:</span><span class="insight-val">Reveal relationships between documents, contextual suggestions, Q&A - no auto-actions</span></div>
-  </div>
-</div>
-
-<!-- ── Vision ── -->
-<div class="content-section reveal">
-  <span class="section-pill">Research Outcome</span>
-  <h2 class="section-title">Reframing the product vision</h2>
-  <p class="section-body">Users don't need another place to store documents.</p>
-  <p class="section-body">They need a <strong>system</strong> that <strong>understands documents in context</strong>, helps <strong>extract meaning</strong>, and <strong>supports the decisions</strong> that follow.</p>
-  <div class="quote-block">
-    <div class="quote-text">From passive storage to active intelligence.</div>
-    <div class="quote-sub">Every document should tell you what to do next.</div>
-  </div>
-</div>
-
-<!-- ── Design Principles ── -->
-<div class="content-section reveal">
-  <span class="section-pill">Design Principles</span>
-  <h2 class="section-title">Design principles</h2>
-  <div class="principles-cards">
-    <div class="principle-card">
-      <div class="principle-card-title">Automate whenever possible</div>
-      <div class="principle-card-body">Repetitive and low-value tasks should be handled by AI to reduce friction and free users to focus on decisions rather than document management.</div>
+  <!-- Research -->
+  <section class="c-sec wrap">
+    <h2 class="reveal">Research <span class="serif">methods</span></h2>
+    <div class="prose reveal"><p>To&nbsp;understand how&nbsp;documents are&nbsp;actually used in&nbsp;daily work, I&nbsp;focused on&nbsp;<strong>real workflows</strong>, <strong>real people</strong>, their <strong>behavior</strong> and&nbsp;<strong>decision moments</strong>.</p></div>
+    <div class="grid g4">
+      <div class="card two glass lift reveal"><h3>Contextual inquiry</h3><p>Observing how&nbsp;professionals search for&nbsp;and&nbsp;extract information.</p></div>
+      <div class="card two glass lift reveal"><h3>Task analysis</h3><p>Document workflows, friction points and&nbsp;decision moments.</p></div>
+      <div class="card two glass lift reveal"><h3>Interviews</h3><p>Semi-structured, to&nbsp;understand mental models, habits and&nbsp;expectations.</p></div>
+      <div class="card two glass lift reveal"><h3>Comparative analysis</h3><p>Scanning, storage and&nbsp;retrieval tools, to&nbsp;find the&nbsp;gaps.</p></div>
     </div>
-    <div class="principle-card">
-      <div class="principle-card-title">Keep intelligence transparent</div>
-      <div class="principle-card-body">AI suggestions are always explainable and editable, helping users understand why a decision is made, ensuring trust and control.</div>
+    <h3 class="reveal" style="margin-top:clamp(40px,5vw,64px);font-size:clamp(24px,2.4vw,32px);letter-spacing:-.03em;font-weight:600">What I&nbsp;found</h3>
+    <div class="grid g3" style="margin-top:20px">
+      <div class="card two glass lift reveal"><h3>Hunting, not&nbsp;reading</h3><p>Users scan for&nbsp;specific answers. They rarely read documents top&nbsp;to&nbsp;bottom.</p></div>
+      <div class="card two glass lift reveal"><h3>Structure degrades</h3><p>Folder naming becomes inconsistent over time; finding files relies on&nbsp;memory, not&nbsp;the&nbsp;system.</p></div>
+      <div class="card two glass lift reveal"><h3>Lost after saving</h3><p>Once a&nbsp;file is&nbsp;archived, people lose context and&nbsp;don't know what to&nbsp;do&nbsp;with it&nbsp;next.</p></div>
     </div>
-    <div class="principle-card">
-      <div class="principle-card-title">Reduce cognitive load through clarity</div>
-      <div class="principle-card-body">Information is structured and summarized to highlight what matters most, avoiding unnecessary detail and mental effort.</div>
-    </div>
-    <div class="principle-card">
-      <div class="principle-card-title">Anticipate user needs</div>
-      <div class="principle-card-body">The system proactively surfaces insights and next steps at the right moment, without requiring users to search or ask first.</div>
-    </div>
-    <div class="principle-card">
-      <div class="principle-card-title">Keep the user in control</div>
-      <div class="principle-card-body">While automation accelerates workflows, users retain the authority to confirm, correct, or refine AI outputs. The system assists; it doesn't override.</div>
-    </div>
-  </div>
-</div>
+  </section>
 
-<!-- Principles transition -->
-<div style="min-height:400px; display:flex; align-items:center; justify-content:center; padding: 48px;" class="reveal">
-  <p style="font-size:20px; font-weight:500; color:#111111; text-align:center; font-family:'Manrope',sans-serif;">These principles guided every design decision below &#8595;</p>
-</div>
+  <!-- Insights -->
+  <section class="c-sec wrap">
+    <h2 class="reveal">Insights &amp; <span class="serif">AI&nbsp;opportunities</span></h2>
+    <div class="prose reveal"><p>These insights shaped the&nbsp;design principles and&nbsp;the&nbsp;<strong>role of&nbsp;AI</strong> across the&nbsp;product.</p></div>
+    <div class="grid g3">
+      <div class="card two glass lift reveal"><h3>Documents are&nbsp;inputs for&nbsp;decisions</h3><p>So&nbsp;answers, not&nbsp;files, became the&nbsp;primary unit. AI&nbsp;summarizes each document, highlights what matters for&nbsp;the&nbsp;decision and&nbsp;links related files.</p></div>
+      <div class="card two glass lift reveal"><h3>Manual organization doesn't scale</h3><p>So&nbsp;the&nbsp;system helps at&nbsp;save time. AI&nbsp;classifies documents, proposes smart folders and&nbsp;offers suggestions based on&nbsp;context.</p></div>
+      <div class="card two glass lift reveal"><h3>A&nbsp;document's place in&nbsp;the&nbsp;workflow is&nbsp;unclear</h3><p>So&nbsp;every document comes with next steps and&nbsp;related context. AI&nbsp;reveals links between files and&nbsp;answers questions, but&nbsp;never acts on&nbsp;its&nbsp;own.</p></div>
+    </div>
+  </section>
 
-<!-- ── Design System ── -->
-<div class="ds-section reveal">
-  <span class="section-pill">Design System</span>
-  <h2 class="section-title">A system built for clarity</h2>
-  <p class="section-body">The design language prioritises <strong>information density without noise</strong>. A monochrome palette, clean hierarchy, and generous whitespace let the content - and the AI - do the work.</p>
+  <!-- Vision -->
+  <section class="c-sec wrap">
+    <h2 class="reveal">Reframing the&nbsp;<span class="serif">product vision</span></h2>
+    <div class="prose reveal">
+      <p>Users don't need another place to&nbsp;store documents. They need a&nbsp;<strong>system</strong> that <strong>understands documents in&nbsp;context</strong>, helps <strong>extract meaning</strong>, and&nbsp;<strong>supports the&nbsp;decisions</strong> that follow.</p>
+    </div>
+    <div class="statement glass reveal">
+      <p>From passive storage to&nbsp;<span class="serif">active intelligence.</span></p>
+      <small>Every document should tell you&nbsp;what to&nbsp;do&nbsp;next.</small>
+    </div>
+  </section>
 
-  <div style="margin-top: 48px;">
-    <div class="ds-colors-label">Color Palette</div>
-    <div class="ds-swatches">
-      <div class="ds-swatch">
-        <div class="ds-swatch-block" style="background:#111111;"></div>
-        <div class="ds-swatch-name">Text</div>
-        <div class="ds-swatch-hex">#111111</div>
+  <!-- Principles -->
+  <section class="c-sec wrap">
+    <h2 class="reveal">Design <span class="serif">principles</span></h2>
+    <div class="grid g5">
+      <div class="card glass lift reveal"><span class="n">01</span><h3>Automate whenever possible</h3><p>AI&nbsp;handles repetitive, low-value tasks, so&nbsp;people can&nbsp;focus on&nbsp;decisions rather than document management.</p></div>
+      <div class="card glass lift reveal"><span class="n">02</span><h3>Keep intelligence transparent</h3><p>AI&nbsp;suggestions are&nbsp;always explainable and&nbsp;editable, so&nbsp;people understand why&nbsp;and&nbsp;stay in&nbsp;control.</p></div>
+      <div class="card glass lift reveal"><span class="n">03</span><h3>Reduce cognitive load</h3><p>Information is&nbsp;structured and&nbsp;summarized to&nbsp;show what matters most, without extra detail.</p></div>
+      <div class="card glass lift reveal"><span class="n">04</span><h3>Anticipate user needs</h3><p>Insights and&nbsp;next steps appear at&nbsp;the&nbsp;right moment, before anyone has&nbsp;to&nbsp;search or&nbsp;ask.</p></div>
+      <div class="card glass lift reveal"><span class="n">05</span><h3>Keep the&nbsp;user in&nbsp;control</h3><p>People confirm, correct or&nbsp;refine every AI&nbsp;output. The&nbsp;system assists; it&nbsp;doesn't override.</p></div>
+    </div>
+  </section>
+
+  <!-- Design system -->
+  <section class="c-sec wrap">
+    <h2 class="reveal">A&nbsp;system built for&nbsp;<span class="serif">clarity</span></h2>
+    <div class="prose reveal"><p>The&nbsp;design language puts <strong>information density without noise</strong> first. A&nbsp;monochrome palette, clean hierarchy and&nbsp;generous whitespace let&nbsp;the&nbsp;content and&nbsp;the&nbsp;AI&nbsp;do&nbsp;the&nbsp;work.</p></div>
+    <div class="ds glass reveal">
+      <div>
+        <h3>Colour palette</h3>
+        <div class="swatches">
+          <div class="sw"><i style="background:#111111"></i><b>Text</b><span>#111111</span></div>
+          <div class="sw"><i style="background:#333333"></i><b>Secondary</b><span>#333333</span></div>
+          <div class="sw"><i style="background:#666666"></i><b>Muted</b><span>#666666</span></div>
+          <div class="sw"><i style="background:#EDEDED"></i><b>Card</b><span>#EDEDED</span></div>
+          <div class="sw"><i style="background:#F5F5F5"></i><b>Background</b><span>#F5F5F5</span></div>
+          <div class="sw"><i style="background:#FFFFFF"></i><b>White</b><span>#FFFFFF</span></div>
+        </div>
       </div>
-      <div class="ds-swatch">
-        <div class="ds-swatch-block" style="background:#333333;"></div>
-        <div class="ds-swatch-name">Secondary</div>
-        <div class="ds-swatch-hex">#333333</div>
-      </div>
-      <div class="ds-swatch">
-        <div class="ds-swatch-block" style="background:#666666;"></div>
-        <div class="ds-swatch-name">Muted</div>
-        <div class="ds-swatch-hex">#666666</div>
-      </div>
-      <div class="ds-swatch">
-        <div class="ds-swatch-block" style="background:#EDEDED; border: 1px solid rgba(0,0,0,0.08);"></div>
-        <div class="ds-swatch-name">Card</div>
-        <div class="ds-swatch-hex">#EDEDED</div>
-      </div>
-      <div class="ds-swatch">
-        <div class="ds-swatch-block" style="background:#F5F5F5; border: 1px solid rgba(0,0,0,0.08);"></div>
-        <div class="ds-swatch-name">Background</div>
-        <div class="ds-swatch-hex">#F5F5F5</div>
-      </div>
-      <div class="ds-swatch">
-        <div class="ds-swatch-block" style="background:#FFFFFF; border: 1px solid rgba(0,0,0,0.08);"></div>
-        <div class="ds-swatch-name">White</div>
-        <div class="ds-swatch-hex">#FFFFFF</div>
+      <div>
+        <h3>Typography: Manrope</h3>
+        <div class="type-row"><span class="lbl">Display</span><span class="smp" style="font-size:38px;font-weight:300;letter-spacing:-.02em;line-height:1.1">Documents become decisions</span><span class="spec">48&nbsp;· Light</span></div>
+        <div class="type-row"><span class="lbl">H1</span><span class="smp" style="font-size:32px;font-weight:500;letter-spacing:-.02em">Documents become decisions</span><span class="spec">32&nbsp;· Medium</span></div>
+        <div class="type-row"><span class="lbl">H2</span><span class="smp" style="font-size:20px;font-weight:600;letter-spacing:-.01em">Documents become decisions</span><span class="spec">20&nbsp;· Semibold</span></div>
+        <div class="type-row"><span class="lbl">Body L</span><span class="smp" style="font-size:20px;color:#333">Documents become decisions.</span><span class="spec">20&nbsp;· Regular</span></div>
+        <div class="type-row"><span class="lbl">Body M</span><span class="smp" style="font-size:16px;color:#333">Documents become decisions.</span><span class="spec">16&nbsp;· Regular</span></div>
+        <div class="type-row"><span class="lbl">Label</span><span class="smp" style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">Discovery</span><span class="spec">11&nbsp;· Bold</span></div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div style="margin-top: 48px;">
-    <div class="ds-colors-label">Typography - Manrope</div>
-    <div class="ds-type-table">
-      <div class="ds-type-row">
-        <div class="ds-type-label">Display</div>
-        <div class="ds-type-sample" style="font-size:48px; font-weight:300; letter-spacing:-0.02em; line-height:1;">Documents become decisions</div>
-        <div class="ds-type-spec">48px · Light 300</div>
+  <!-- Product -->
+  <section class="c-sec wrap">
+    <h2 class="reveal">The&nbsp;<span class="serif">product</span></h2>
+    <div class="prose reveal"><p>Seven moments where AI&nbsp;helps, from the&nbsp;first scan to&nbsp;the&nbsp;next action.</p></div>
+
+    <div class="feature reveal">
+      <div>
+        <h3>Document recognition</h3>
+        <div class="prose"><p>The&nbsp;system <strong>detects the&nbsp;document's structure</strong>, <strong>extracts key&nbsp;attributes</strong>, and&nbsp;<strong>suggests a&nbsp;title, type and&nbsp;tags</strong> based on&nbsp;content. <strong>Users can&nbsp;review</strong> or&nbsp;<strong>adjust suggestions</strong> before saving, <strong>keeping full control</strong> over the&nbsp;outcome.</p></div>
+        <p class="guided">Guided by: Automate whenever possible, Keep the&nbsp;user in&nbsp;control</p>
       </div>
-      <div class="ds-type-row">
-        <div class="ds-type-label">H1</div>
-        <div class="ds-type-sample" style="font-size:32px; font-weight:500; letter-spacing:-0.02em;">Documents become decisions</div>
-        <div class="ds-type-spec">32px · Medium 500</div>
+      <div class="f-media"><img loading="lazy" src="img/c1-doc-recognition.webp" alt="Document recognition screen with suggested title, type and tags" width="720" height="1498"></div>
+    </div>
+
+    <div class="feature flip reveal">
+      <div>
+        <h3>Duplicate &amp; similarity detection</h3>
+        <div class="prose"><p>During scanning, AI&nbsp;<strong>checks the&nbsp;archive for&nbsp;duplicates</strong> or&nbsp;closely <strong>related files</strong>. Users are&nbsp;<strong>told early</strong>, which <strong>avoids redundant storage</strong> and&nbsp;scattered information.</p></div>
+        <p class="guided">Guided by: Anticipate user needs, Reduce cognitive load</p>
       </div>
-      <div class="ds-type-row">
-        <div class="ds-type-label">H2</div>
-        <div class="ds-type-sample" style="font-size:20px; font-weight:600; letter-spacing:-0.01em;">Documents become decisions</div>
-        <div class="ds-type-spec">20px · Semibold 600</div>
+      <div class="f-media"><img loading="lazy" src="img/c1-duplicate.webp" alt="Duplicate detection screen" width="720" height="1498"></div>
+    </div>
+
+    <div class="feature reveal">
+      <div>
+        <h3>Smart folder suggestion</h3>
+        <div class="prose"><p>Based on&nbsp;past behavior and&nbsp;document similarity, the&nbsp;system <strong>recommends the&nbsp;most relevant folder</strong>. Users can&nbsp;<strong>accept it</strong>, <strong>pick another location</strong>, or&nbsp;<strong>create a&nbsp;new&nbsp;folder</strong> on&nbsp;the&nbsp;spot.</p></div>
+        <p class="guided">Guided by: Automate whenever possible, Keep the&nbsp;user in&nbsp;control</p>
       </div>
-      <div class="ds-type-row">
-        <div class="ds-type-label">Body L</div>
-        <div class="ds-type-sample" style="font-size:20px; font-weight:400; line-height:1.75; color:#333;">Documents become decisions.</div>
-        <div class="ds-type-spec">20px · Regular 400</div>
+      <div class="f-media"><img loading="lazy" src="img/c1-smart-folder.webp" alt="Smart folder suggestion screen" width="720" height="1498"></div>
+    </div>
+
+    <div class="feature flip reveal">
+      <div>
+        <h3>Summary</h3>
+        <div class="prose"><p>AI&nbsp;<strong>highlights the&nbsp;most important ideas</strong> and&nbsp;the&nbsp;<strong>structure</strong> of&nbsp;the&nbsp;document in&nbsp;a&nbsp;concise format. People <strong>see&nbsp;a&nbsp;document's value</strong> without opening or&nbsp;reading the&nbsp;full file.</p></div>
+        <p class="guided">Guided by: Reduce cognitive load, Keep intelligence transparent</p>
       </div>
-      <div class="ds-type-row">
-        <div class="ds-type-label">Body M</div>
-        <div class="ds-type-sample" style="font-size:16px; font-weight:400; line-height:1.6; color:#333;">Documents become decisions.</div>
-        <div class="ds-type-spec">16px · Regular 400</div>
+      <div class="f-media"><img loading="lazy" src="img/c1-summary1.webp" alt="Document summary screen" width="720" height="1503"></div>
+    </div>
+
+    <div class="feature reveal">
+      <div>
+        <h3>Relevant insights</h3>
+        <div class="prose"><p><strong>Insights are&nbsp;generated in&nbsp;context</strong>, based on&nbsp;document type, content and&nbsp;usage patterns, so&nbsp;they <strong>stay relevant</strong> without anyone having to&nbsp;<strong>prompt the&nbsp;system</strong>.</p></div>
+        <p class="guided">Guided by: Keep intelligence transparent, Anticipate user needs</p>
       </div>
-      <div class="ds-type-row">
-        <div class="ds-type-label">Label</div>
-        <div class="ds-type-sample" style="font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;">Discovery</div>
-        <div class="ds-type-spec">11px · Bold · 0.1em</div>
+      <div class="f-media"><img loading="lazy" src="img/c1-insights.webp" alt="Relevant insights screen" width="720" height="1498"></div>
+    </div>
+
+    <div class="feature flip reveal">
+      <div>
+        <h3>Conversational AI</h3>
+        <div class="prose"><p>The&nbsp;AI&nbsp;assistant lets people <strong>query the&nbsp;document in&nbsp;natural language</strong>. Questions can&nbsp;cover <strong>meaning, context or&nbsp;links to&nbsp;other documents</strong>. <strong>Suggested prompts</strong> appear after the&nbsp;first interaction to&nbsp;guide exploration.</p></div>
+        <p class="guided">Guided by: Anticipate user needs</p>
       </div>
+      <div class="f-media"><img loading="lazy" src="img/c1-chat.webp" alt="Conversational AI screen" width="720" height="1498"></div>
     </div>
-  </div>
-</div>
 
-
-<!-- ── 1. Document recognition ── -->
-<div class="feature-section reveal">
-  <div>
-    <span class="section-pill">The Product</span>
-    <h2 class="section-title">Document recognition</h2>
-    <p class="section-sub" style="margin-bottom:16px;">Document scanning with AI details recognition</p>
-    <div class="arrow-item" style="margin-bottom:6px"><span>→</span><span><strong>Automate whenever possible</strong></span></div>
-    <div class="arrow-item" style="margin-bottom:24px"><span>→</span><span><strong>Keep user in control</strong></span></div>
-    <p class="section-body">The <strong>system detects</strong> document <strong>structure</strong>, <strong>extracts key attributes</strong>, and <strong>suggests a title</strong>, <strong>type</strong>, and <strong>tags</strong> based on content.</p>
-    <p class="section-body">Users can review or adjust suggestions before saving, keeping full control over the outcome.</p>
-  </div>
-  <div class="feature-img-wrap">
-    <img class="feature-img" src="screen-doc-recognition.png" alt="Document recognition"/>
-  </div>
-</div>
-
-<!-- ── 2. Duplicate detection ── -->
-<div class="feature-section flip reveal">
-  <div>
-    <h2 class="section-title">Duplicate &amp; Similarity detection</h2>
-    <p class="section-sub" style="margin-bottom:16px;">Identifying existing documents across the system</p>
-    <div class="arrow-item" style="margin-bottom:6px"><span>→</span><span><strong>Anticipate user needs</strong></span></div>
-    <div class="arrow-item" style="margin-bottom:24px"><span>→</span><span><strong>Reduce cognitive load</strong></span></div>
-    <p class="section-body">During scanning, <strong>AI checks</strong> the archive for <strong>duplicates</strong> or closely <strong>related files</strong>.</p>
-    <p class="section-body">Users are notified early to avoid redundant storage and fragmented information.</p>
-  </div>
-  <div class="feature-img-wrap">
-    <img class="feature-img" src="screen-duplicate.png" alt="Duplicate detection"/>
-  </div>
-</div>
-
-<!-- ── 3. Smart folder ── -->
-<div class="feature-section reveal">
-  <div>
-    <h2 class="section-title">Smart folder suggestion</h2>
-    <p class="section-sub" style="margin-bottom:16px;">The system proposes the most relevant location</p>
-    <div class="arrow-item" style="margin-bottom:6px"><span>→</span><span><strong>Automate</strong></span></div>
-    <div class="arrow-item" style="margin-bottom:24px"><span>→</span><span><strong>User in control</strong></span></div>
-    <p class="section-body">Based on past behavior and document similarity, the <strong>system recommends</strong> the <strong>most relevant folder</strong>.</p>
-    <p class="section-body">Users can accept the suggestion, choose another location, or create a new folder on the spot.</p>
-  </div>
-  <div class="feature-img-wrap">
-    <img class="feature-img" src="screen-smart-folder.png" alt="Smart folder suggestion"/>
-  </div>
-</div>
-
-<!-- ── 4. Summary ── -->
-<div class="feature-section flip reveal">
-  <div>
-    <h2 class="section-title">Summary</h2>
-    <p class="section-sub" style="margin-bottom:16px;">Key points extraction</p>
-    <div class="arrow-item" style="margin-bottom:6px"><span>→</span><span><strong>Reduce cognitive load</strong></span></div>
-    <div class="arrow-item" style="margin-bottom:24px"><span>→</span><span><strong>Keep intelligence transparent</strong></span></div>
-    <p class="section-body"><strong>AI highlights the most important ideas</strong> and <strong>structure</strong> of the document in a concise format.</p>
-    <p class="section-body">This allows users to grasp content value without opening or reading the full file.</p>
-  </div>
-  <div class="feature-img-wrap">
-    <img class="feature-img" src="screen-summary1.png" alt="Summary"/>
-  </div>
-</div>
-
-<!-- ── 5. Relevant insights ── -->
-<div class="feature-section reveal">
-  <div>
-    <h2 class="section-title">Relevant insights</h2>
-    <p class="section-sub" style="margin-bottom:16px;">The system adds context beyond the document itself</p>
-    <div class="arrow-item" style="margin-bottom:6px"><span>→</span><span><strong>Keep intelligence transparent</strong></span></div>
-    <div class="arrow-item" style="margin-bottom:24px"><span>→</span><span><strong>Anticipate user needs, don't wait for input</strong></span></div>
-    <p class="section-body"><strong>Insights are generated contextually</strong> based on the document type, content, and usage patterns, <strong>ensuring relevance</strong> without requiring users to prompt the system.</p>
-  </div>
-  <div class="feature-img-wrap">
-    <img class="feature-img" src="screen-insights.png" alt="Relevant insights"/>
-  </div>
-</div>
-
-<!-- ── 6. Conversational AI ── -->
-<div class="feature-section flip reveal">
-  <div>
-    <h2 class="section-title">Conversational AI</h2>
-    <p class="section-sub" style="margin-bottom:16px;">Asking questions within document context</p>
-    <div class="arrow-item" style="margin-bottom:24px"><span>→</span><span><strong>Anticipate user needs, don't wait for input</strong></span></div>
-    <p class="section-body">The AI assistant allows users to <strong>query the document</strong> using natural language.</p>
-    <p class="section-body">Questions can focus on meaning, context, or relationships with other documents. <strong>Suggested prompts</strong> appear after the first interaction to guide exploration.</p>
-  </div>
-  <div class="feature-img-wrap">
-    <img class="feature-img" src="screen-chat.png" alt="Conversational AI"/>
-  </div>
-</div>
-
-<!-- ── 7. Smart suggestions ── -->
-<div class="feature-section reveal">
-  <div>
-    <h2 class="section-title">Smart suggestions</h2>
-    <p class="section-sub" style="margin-bottom:16px;">AI provides next-step recommendations</p>
-    <div class="arrow-item" style="margin-bottom:24px"><span>→</span><span><strong>Anticipate user needs</strong></span></div>
-    <p class="section-body">Once a document is understood, users often need help deciding what to do next. Smart Suggestions support this moment by <strong>proposing relevant actions</strong> based on document content, usage patterns, and related context.</p>
-    <p class="section-body">Suggestions appear only <strong>after intent is established</strong> through exploration or conversation.</p>
-  </div>
-  <div class="feature-img-wrap">
-    <img class="feature-img" src="screen-suggestions.png" alt="Smart suggestions"/>
-  </div>
-</div>
-
-<!-- ── User flow ── -->
-<div class="content-section reveal">
-  <span class="section-pill">User Flow</span>
-  <h2 class="section-title">Final user flow</h2>
-  <p class="section-body"><strong>AI supports</strong> the workflow <strong>quietly in the background</strong>, stepping in only when it <strong>reduces effort</strong> or <strong>adds clarity.</strong></p>
-  <div class="flow-wrap">
-    <div class="flow-row-nodes">
-      <div class="flow-step"><div class="flow-node">User scans a document</div></div>
-      <div class="flow-arrow">→</div>
-      <div class="flow-step"><div class="flow-node">AI understands the document and structure</div></div>
-      <div class="flow-arrow">→</div>
-      <div class="flow-step"><div class="flow-node">AI detects existing or similar documents</div></div>
-      <div class="flow-arrow">→</div>
-      <div class="flow-step"><div class="flow-node">Smart save with suggested folder</div></div>
-      <div class="flow-arrow">→</div>
-      <div class="flow-step"><div class="flow-node">Keypoints extraction</div></div>
-      <div class="flow-arrow">→</div>
-      <div class="flow-step"><div class="flow-node">Relevant insights generation</div></div>
-      <div class="flow-arrow">→</div>
-      <div class="flow-step"><div class="flow-node">Q&amp;A with next best action</div></div>
+    <div class="feature reveal">
+      <div>
+        <h3>Smart suggestions</h3>
+        <div class="prose"><p>Once a&nbsp;document is&nbsp;understood, people often need help <strong>deciding what to&nbsp;do&nbsp;next</strong>. Smart suggestions <strong>propose relevant actions</strong> based on&nbsp;content, usage patterns and&nbsp;related context. They appear <strong>only after intent is&nbsp;clear</strong>, through exploration or&nbsp;conversation.</p></div>
+        <p class="guided">Guided by: Anticipate user needs</p>
+      </div>
+      <div class="f-media"><img loading="lazy" src="img/c1-suggestions.webp" alt="Smart suggestions screen" width="720" height="1499"></div>
     </div>
+  </section>
+
+  <!-- Flow -->
+  <section class="c-sec wrap">
+    <h2 class="reveal">Final user <span class="serif">flow</span></h2>
+    <div class="prose reveal"><p><strong>AI&nbsp;supports</strong> the&nbsp;workflow <strong>quietly in&nbsp;the&nbsp;background</strong>, stepping in&nbsp;only when it&nbsp;<strong>reduces effort</strong> or&nbsp;<strong>adds clarity</strong>.</p></div>
+    <div class="flow reveal">
+      <span class="node glass">User scans a&nbsp;document</span><span class="arr" aria-hidden="true">→</span>
+      <span class="node glass">AI&nbsp;understands its&nbsp;content and&nbsp;structure</span><span class="arr" aria-hidden="true">→</span>
+      <span class="node glass">AI&nbsp;detects existing or&nbsp;similar documents</span><span class="arr" aria-hidden="true">→</span>
+      <span class="node glass">Smart save with a&nbsp;suggested folder</span><span class="arr" aria-hidden="true">→</span>
+      <span class="node glass">Key&nbsp;points extracted</span><span class="arr" aria-hidden="true">→</span>
+      <span class="node glass">Relevant insights generated</span><span class="arr" aria-hidden="true">→</span>
+      <span class="node glass">Q&amp;A with the&nbsp;next best action</span>
+    </div>
+  </section>
+
+  <!-- Impact -->
+  <section class="c-sec wrap">
+    <h2 class="reveal">Estimated <span class="serif">impact</span></h2>
+    <div class="stats">
+      <div class="stat reveal"><b data-target="-40" data-suffix="%">−40%</b><span>time spent searching and&nbsp;organizing documents</span></div>
+      <div class="stat reveal"><b data-target="+25" data-suffix="%">+25%</b><span>faster decisions during research and&nbsp;planning</span></div>
+      <div class="stat reveal"><b data-target="-30" data-suffix="%">−30%</b><span>manual actions per&nbsp;workflow</span></div>
+      <div class="stat reveal"><b data-target="+20" data-suffix="%">+20%</b><span>reuse of&nbsp;existing documents across projects</span></div>
+    </div>
+    <p class="note reveal">Estimates based on&nbsp;workflow analysis and&nbsp;comparable document management tools.</p>
+  </section>
+
+  <!-- Reflection -->
+  <section class="c-sec wrap">
+    <div class="reflect glass reveal">
+      <h2>The&nbsp;value comes from knowing when to&nbsp;step in&nbsp;and&nbsp;when to&nbsp;<span class="serif">stay silent.</span></h2>
+      <p>People see&nbsp;why&nbsp;a&nbsp;document matters and&nbsp;what to&nbsp;do&nbsp;next, automation handles the&nbsp;routine, and&nbsp;the&nbsp;final call stays with the&nbsp;user. For&nbsp;me, this project confirmed that AI&nbsp;works best as&nbsp;an&nbsp;assistant inside real workflows.</p>
+    </div>
+
+    <a class="next glass lift reveal" href="case-2.html">
+      <div class="txt">
+        <span class="lbl">Next case study</span>
+        <h3>A&nbsp;migraine tracker for&nbsp;vulnerable moments</h3>
+        <span class="go">Read next <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </div>
+      <div class="img"><img loading="lazy" src="img/migraine-800.webp" alt="" width="800" height="463"></div>
+    </a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Aleksandra Krivorotko</span>
+    <a class="to-top" href="#">Back to&nbsp;top <i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg></i></a>
   </div>
-</div>
-
-<!-- ── Impact ── -->
-<div class="content-section reveal">
-  <span class="section-pill">Impact</span>
-  <h2 class="section-title">Estimated impact</h2>
-  <p class="section-body">Estimates based on workflow analysis and comparable document management tools.</p>
-  <div class="stat-grid">
-    <div>
-      <div class="stat-number" data-target="-40" data-suffix="%">-40%</div>
-      <div class="stat-label">Time spent searching and organizing documents</div>
-    </div>
-    <div>
-      <div class="stat-number" data-target="+25" data-suffix="%">+25%</div>
-      <div class="stat-label">Faster decision making during research and planning</div>
-    </div>
-    <div>
-      <div class="stat-number" data-target="-30" data-suffix="%">-30%</div>
-      <div class="stat-label">Manual actions per workflow</div>
-    </div>
-    <div>
-      <div class="stat-number" data-target="+20" data-suffix="%">+20%</div>
-      <div class="stat-label">Reuse of existing documents across projects</div>
-    </div>
-  </div>
-</div>
-
-<!-- ── Reflection ── -->
-<div class="content-section reveal" style="padding-bottom:40px;">
-  <span class="section-pill">Reflection</span>
-  <h2 class="section-title">Qualitative outcomes</h2>
-  <p class="section-body">Users understand <strong>why a document matters</strong>, <strong>what information it contains</strong>, and <strong>how it supports</strong> their current <strong>task</strong>.</p>
-  <p class="section-body"><strong>Summaries</strong> and <strong>insights</strong> help users grasp the value of a document at the right moment.</p>
-  <p class="section-body"><strong>Relevant context</strong> and <strong>next steps</strong> are surfaced when users need them.</p>
-  <p class="section-body"><strong>Automation supports routine decisions</strong>, while users remain in charge of adjustments and final actions.</p>
-  <div style="margin-top:40px">
-    <p class="section-body">This project reinforced the importance of designing AI as an <strong>assistant embedded into real workflows</strong>.</p>
-    <p class="section-body">The <strong>value does</strong> not come from automation alone, but <strong>from knowing when to step in</strong> and <strong>when to stay silent.</strong></p>
-  </div>
-</div>
-
-<!-- ── Back ── -->
-<div class="back-wrap reveal">
-  <a href="#" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;" class="back-btn">
-    Back to top
-    <div class="back-circle">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-        <path d="M8 13V3M3 8l5-5 5 5"/>
-      </svg>
-    </div>
-  </a>
-</div>
-
-<script>
-  // Scroll reveal
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) entry.target.classList.add('visible');
-    });
-  }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-  // Count-up animation
-  function animateCount(el) {
-    const raw = el.dataset.target;
-    const suffix = el.dataset.suffix || '';
-    const isNeg = raw.startsWith('-');
-    const isPos = raw.startsWith('+');
-    const target = Math.abs(parseInt(raw));
-    const prefix = isNeg ? '-' : isPos ? '+' : '';
-    const duration = 1400;
-    const start = performance.now();
-    function update(now) {
-      const elapsed = now - start;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = Math.round(eased * target);
-      el.textContent = prefix + current + suffix;
-      if (progress < 1) requestAnimationFrame(update);
-    }
-    requestAnimationFrame(update);
-  }
-
-  const statObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        animateCount(entry.target);
-        statObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.5 });
-  document.querySelectorAll('.stat-number[data-target]').forEach(el => statObserver.observe(el));
-
-  function openMobileMenu() { document.getElementById('mobileMenu').classList.add('open'); }
-  function closeMobileMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
-</script>
+</footer>
 </body>
 </html>
