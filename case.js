@@ -49,7 +49,6 @@
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
         bub.classList.add('in'); bo.disconnect();
-        if (!reduce) setTimeout(function () { bub.classList.add('float'); }, 1600);
       });
     }, { threshold: .25 });
     bo.observe(bub);
